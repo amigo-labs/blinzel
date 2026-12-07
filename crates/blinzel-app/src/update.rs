@@ -555,12 +555,12 @@ mod tests {
     #[test]
     #[ignore]
     fn fetches_over_https() {
-        let ok = http_get(
-            "https://api.github.com/repos/amigo-labs/amigo-blinzel",
-            1 << 20,
-        )
-        .unwrap();
-        assert!(String::from_utf8(ok).unwrap().contains("amigo-blinzel"));
+        let ok = http_get("https://api.github.com/repos/amigo-labs/blinzel", 1 << 20).unwrap();
+        assert!(
+            String::from_utf8(ok)
+                .unwrap()
+                .contains("amigo-labs/blinzel")
+        );
         let missing = http_get(
             "https://api.github.com/repos/amigo-labs/does-not-exist-404",
             1 << 20,

@@ -4,9 +4,9 @@ PackageLocale: en-US
 Publisher: amigo-labs
 PublisherUrl: https://github.com/amigo-labs
 PackageName: Blinzel
-PackageUrl: https://github.com/amigo-labs/amigo-blinzel
+PackageUrl: https://github.com/amigo-labs/blinzel
 License: MIT
-LicenseUrl: https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE
+LicenseUrl: https://github.com/amigo-labs/blinzel/blob/main/LICENSE
 ShortDescription: Fast image viewer for Windows 11
 Description: Opens and pages through images faster than the alternatives; frameless, no toolbars, everything in one menu.
 Tags:

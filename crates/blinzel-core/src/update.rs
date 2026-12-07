@@ -20,7 +20,7 @@ pub const RELEASE_KEY: Option<[u8; 32]> = Some([
     0xba, 0xb4, 0x03, 0xcb, 0xca, 0x24, 0xbc, 0xf0, 0x7d, 0x8c, 0xff, 0x33, 0x3d, 0x3f, 0xa9, 0xb7,
 ]);
 
-pub const REPO: &str = "amigo-labs/amigo-blinzel";
+pub const REPO: &str = "amigo-labs/blinzel";
 pub const SUMS: &str = "SHA256SUMS";
 pub const SUMS_SIG: &str = "SHA256SUMS.sig";
 /// Seconds between automatic checks.

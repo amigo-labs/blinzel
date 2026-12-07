@@ -13,7 +13,7 @@ pub const PRODUCT: &str = "amigo-blinzel";
 pub const PUBLISHER: &str = "amigo-labs";
 pub const EXE_NAME: &str = "blinzel.exe";
 pub const PROG_ID: &str = "amigo-blinzel.Image";
-pub const URL: &str = "https://github.com/amigo-labs/amigo-blinzel";
+pub const URL: &str = "https://github.com/amigo-labs/blinzel";
 
 /// File types offered under "Open with" and in the default apps settings:
 /// the native decoders plus what Windows' codecs (WIC) add.
