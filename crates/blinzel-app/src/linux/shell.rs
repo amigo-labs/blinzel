@@ -771,7 +771,7 @@ impl Shell {
     }
 }
 
-const URL: &str = "https://github.com/amigo-labs/amigo-blinzel";
+const URL: &str = "https://github.com/amigo-labs/blinzel";
 
 /// The resize direction for client point `p` within `edge` physical pixels
 /// of the edges of a `client`-sized window (diagonal in the corners); none

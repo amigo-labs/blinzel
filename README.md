@@ -7,16 +7,16 @@
 
 <p align="center">
   <a href="https://amigo-labs.dev/blinzel/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fblinzel%2Fstatus.json&style=flat-square" alt="Status"></a>
-  <a href="https://github.com/amigo-labs/amigo-blinzel/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fblinzel%2Fversion.json&style=flat-square" alt="Release"></a>
-  <a href="https://github.com/amigo-labs/amigo-blinzel/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/amigo-labs/amigo-blinzel/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fblinzel%2Flicense.json&style=flat-square" alt="License"></a>
+  <a href="https://github.com/amigo-labs/blinzel/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fblinzel%2Fversion.json&style=flat-square" alt="Release"></a>
+  <a href="https://github.com/amigo-labs/blinzel/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/amigo-labs/blinzel/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/amigo-labs/blinzel/blob/main/LICENSE"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fblinzel%2Flicense.json&style=flat-square" alt="License"></a>
   <a href="https://amigo-labs.dev/blinzel/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fblinzel%2Fsite.json&style=flat-square" alt="amigo-labs.dev"></a>
 </p>
 <!-- /amigo-labs header -->
 
 An image viewer with one goal: **maximum speed** when opening an image, when flipping through a folder and for thumbnails. For Windows, macOS and Linux, written in Rust.
 
-**Download:** [latest release](https://github.com/amigo-labs/amigo-blinzel/releases/latest) · [changelog](CHANGELOG.md)
+**Download:** [latest release](https://github.com/amigo-labs/blinzel/releases/latest) · [changelog](CHANGELOG.md)
 
 ## Installation
 

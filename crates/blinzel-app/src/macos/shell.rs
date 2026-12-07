@@ -1010,7 +1010,7 @@ impl Shell {
     }
 }
 
-const URL: &str = "https://github.com/amigo-labs/amigo-blinzel";
+const URL: &str = "https://github.com/amigo-labs/blinzel";
 
 fn file_url(p: &Path) -> Retained<NSURL> {
     NSURL::fileURLWithPath(&NSString::from_str(&p.to_string_lossy()))

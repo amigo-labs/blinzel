@@ -36,10 +36,10 @@ FileExtensions:
   - jxl
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/amigo-labs/amigo-blinzel/releases/download/v{{VERSION}}/amigo-blinzel-setup-x64.exe
+    InstallerUrl: https://github.com/amigo-labs/blinzel/releases/download/v{{VERSION}}/amigo-blinzel-setup-x64.exe
     InstallerSha256: "{{SHA256_X64}}"
   - Architecture: arm64
-    InstallerUrl: https://github.com/amigo-labs/amigo-blinzel/releases/download/v{{VERSION}}/amigo-blinzel-setup-arm64.exe
+    InstallerUrl: https://github.com/amigo-labs/blinzel/releases/download/v{{VERSION}}/amigo-blinzel-setup-arm64.exe
     InstallerSha256: "{{SHA256_ARM64}}"
 ManifestType: installer
 ManifestVersion: 1.9.0

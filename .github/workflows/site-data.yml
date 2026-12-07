@@ -5,9 +5,9 @@ name: Site data
 # monogram) or crates/blinzel-ui/src/theme.rs (the shared amigo theme as a
 # Rust module) no longer matches docs/site/project.yml. Regenerate in
 # amigo-labs/website with
-# `node scripts/monogram.ts amigo-labs/amigo-blinzel --out ../amigo-blinzel/assets/brand`
+# `node scripts/monogram.ts amigo-labs/blinzel --out ../blinzel/assets/brand`
 # and
-# `node scripts/theme.ts amigo-labs/amigo-blinzel --out <scratch folder> --rust ../amigo-blinzel/crates/blinzel-ui/src/theme.rs`.
+# `node scripts/theme.ts amigo-labs/blinzel --out <scratch folder> --rust ../blinzel/crates/blinzel-ui/src/theme.rs`.
 
 on:
   pull_request:
