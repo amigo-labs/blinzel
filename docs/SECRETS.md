@@ -45,7 +45,7 @@ Store the file's content as the secret, delete the file and put the printed publ
 bash packaging/macos/create-signing-cert.sh
 ```
 
-The script creates `~/amigo-labs-signing/signing.p12`, outside any repository, and sets both organization secrets through `gh`. That needs organization admin rights and the `admin:org` scope (`gh auth refresh -h github.com -s admin:org`). Without them, `--repo amigo-labs/amigo-blinzel` stores the two secrets in this repository instead. `--help` lists all options. Another repository gets access with `--repos amigo-blinzel,<other>` (the full list). Run the script with `bash`; do not `source` it.
+The script creates `~/amigo-labs-signing/signing.p12`, outside any repository, and sets both organization secrets through `gh`. That needs organization admin rights and the `admin:org` scope (`gh auth refresh -h github.com -s admin:org`). Without them, `--repo amigo-labs/blinzel` stores the two secrets in this repository instead. `--help` lists all options. Another repository gets access with `--repos blinzel,<other>` (the full list). Run the script with `bash`; do not `source` it.
 
 **Important:**
 - Do not replace the certificate: with a new one, every Mac asks for its permissions again.
