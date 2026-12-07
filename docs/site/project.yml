@@ -68,8 +68,8 @@ features:
       de: Strg+B (auf dem Mac ⌘B) öffnet den Dialog; Bilder und Ordner hineinziehen. Längste Kante, Breite, Höhe, Rahmen einpassen oder füllen oder Prozent, skaliert mit Lanczos3 in linearem Licht; JPEG, PNG, WebP oder AVIF. EXIF und Farbprofil bleiben erhalten, GPS lässt sich entfernen. Ein Namensmuster zeigt jeden neuen Namen vorab. Quelldateien werden nie überschrieben. Alle Kerne arbeiten parallel — 8,6 Fotos pro Sekunde (12 MP auf 1920 px, 4 Kerne) gegenüber 2,1 mit ImageMagick.
   - title: { en: Screenshots (Windows and macOS), de: Bildschirmfotos (Windows und macOS) }
     text:
-      en: The Print key, on a Mac ⌘⇧1, freezes the screen across all monitors while amigo-blinzel stays ready in the background. Drag a region, click a window or press Enter for the whole screen. The screenshot goes to the clipboard and, as set, as PNG into “Pictures\Screenshots”, the viewer and the editor of your choice.
-      de: Die Druck-Taste, auf dem Mac ⌘⇧1, friert den Bildschirm über alle Monitore ein, solange amigo-blinzel im Hintergrund bereitsteht. Bereich aufziehen, Fenster anklicken oder Enter für den ganzen Bildschirm. Das Foto kommt in die Zwischenablage und je nach Einstellung als PNG nach „Bilder\Screenshots“, in den Viewer und in den Editor deiner Wahl.
+      en: The Print key, on a Mac ⌘⇧1, freezes the screen across all monitors while Blinzel stays ready in the background. Drag a region, click a window or press Enter for the whole screen. The screenshot goes to the clipboard and, as set, as PNG into “Pictures\Screenshots”, the viewer and the editor of your choice.
+      de: Die Druck-Taste, auf dem Mac ⌘⇧1, friert den Bildschirm über alle Monitore ein, solange Blinzel im Hintergrund bereitsteht. Bereich aufziehen, Fenster anklicken oder Enter für den ganzen Bildschirm. Das Foto kommt in die Zwischenablage und je nach Einstellung als PNG nach „Bilder\Screenshots“, in den Viewer und in den Editor deiner Wahl.
   - title: { en: Formats, de: Formate }
     text:
       en: Our own decoders on every platform for JPEG, PNG, GIF, BMP, TIFF, WebP, AVIF and JPEG XL. HEIC and camera RAW through the system — the installed Windows codecs on Windows, ImageIO on macOS (HEIC with Apple's hardware decoder), and RAW through the embedded previews on Linux.
@@ -78,10 +78,18 @@ features:
     text:
       en: G shows a grid of all images, Ctrl+click marks them. E hands the image to the editor you chose (e.g. Paint.NET, GIMP, Photoshop); “Open with…” is in the menu. Delete moves an image to the Recycle Bin.
       de: G zeigt ein Raster aller Bilder, Strg+Klick markiert sie. E gibt das Bild an den Editor deiner Wahl (z. B. Paint.NET, GIMP, Photoshop); „Öffnen mit…“ steht im Menü. Entf verschiebt ein Bild in den Papierkorb.
+  - title: { en: Info and picks, de: Infos und Auswahl }
+    text:
+      en: I shows the file name, position, size and format, and from EXIF the date taken, camera, lens and exposure. F marks an image; the marks of a folder are kept across restarts, outside the image folder. “Only marked” pages through the choice, and the marked images go out as a list of file names on the clipboard or as copies in a folder.
+      de: I zeigt Dateiname, Position, Größe und Format und aus EXIF Aufnahmedatum, Kamera, Objektiv und Belichtung. F markiert ein Bild; die Markierungen eines Ordners bleiben über Neustarts erhalten, außerhalb des Bildordners. „Nur markierte“ blättert durch die Auswahl, und die markierten Bilder gehen als Liste der Dateinamen in die Zwischenablage oder als Kopien in einen Ordner.
+  - title: { en: Nine languages, de: Neun Sprachen }
+    text:
+      en: English, German, Spanish, French, Italian, Japanese, Portuguese (Brazil), Russian and Simplified Chinese. The viewer follows the system language; the menu can override it.
+      de: Deutsch, Englisch, Spanisch, Französisch, Italienisch, Japanisch, Portugiesisch (Brasilien), Russisch und vereinfachtes Chinesisch. Der Viewer folgt der Systemsprache; im Menü lässt sie sich ändern.
   - title: { en: Updates without asking, de: Updates ohne Nachfrage }
     text:
-      en: Installs for you only, without administrator rights. amigo-blinzel asks GitHub at most once a day whether there is a new version and installs it silently; it takes effect at the next start. It can be turned off.
-      de: Installation nur für dich, ohne Administratorrechte. amigo-blinzel prüft höchstens einmal am Tag bei GitHub, ob es eine neue Version gibt, und installiert sie still; aktiv wird sie beim nächsten Start. Abschaltbar.
+      en: Installs for you only, without administrator rights. Blinzel asks GitHub at most once a day whether there is a new version and installs it silently; it takes effect at the next start. It can be turned off.
+      de: Installation nur für dich, ohne Administratorrechte. Blinzel prüft höchstens einmal am Tag bei GitHub, ob es eine neue Version gibt, und installiert sie still; aktiv wird sie beim nächsten Start. Abschaltbar.
 
 sections:
   - id: how-it-works
@@ -108,7 +116,7 @@ comparisons:
     intro: { en: "Every entry links its source (the maker's website, documentation, release notes or source code); what could not be confirmed there reads “not documented”. Download is the size of the x64 installer. Please report corrections as an issue on GitHub.", de: "Jede Angabe verlinkt ihre Quelle (Website, Dokumentation, Release-Notizen oder Quellcode des Herstellers); was sich dort nicht belegen ließ, steht als „nicht belegt“. Download ist die Größe des x64-Installers. Korrekturen bitte als Issue auf GitHub." }
     asOf: 2026-10-23
     tools:
-      - { name: "amigo-blinzel", own: true }
+      - { name: "Blinzel", own: true }
       - { name: "IrfanView 64" }
       - { name: "ImageGlass" }
       - { name: "XnView MP" }
@@ -119,7 +127,7 @@ comparisons:
     rows:
       - feature: { en: "Checked version", de: "Geprüfte Version" }
         cells:
-          - { text: { en: "1.2.1 (2026-10-29)", de: "1.2.1 (29.10.2026)" }, source: "https://github.com/amigo-labs/amigo-blinzel/releases/tag/v1.2.1" }
+          - { text: { en: "1.9.0 (2026-11-21)", de: "1.9.0 (21.11.2026)" }, source: "https://github.com/amigo-labs/blinzel/releases/tag/v1.9.0" }
           - { text: { en: "4.76 (2026-09-18)", de: "4.76 (18.09.2026)" }, source: "https://www.irfanview.com/64bit.htm" }
           - { text: { en: "10.0.6.906 (2026-09-05)", de: "10.0.6.906 (05.09.2026)" }, source: "https://github.com/d2phap/ImageGlass/releases/tag/10.0.6.906" }
           - { text: { en: "1.12.2 (2026-10-12)", de: "1.12.2 (12.10.2026)" }, source: "https://www.xnview.com/en/xnview-mp/" }
@@ -129,7 +137,7 @@ comparisons:
           - { text: { en: "2026.11090.22001.0 (2026-10-19)", de: "2026.11090.22001.0 (19.10.2026)" }, source: "https://apps.microsoft.com/detail/9wzdncrfjbh4" }
       - feature: { en: "Licence", de: "Lizenz" }
         cells:
-          - { text: "MIT", source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE" }
+          - { text: "MIT", source: "https://github.com/amigo-labs/blinzel/blob/main/LICENSE" }
           - { text: { en: "freeware, proprietary", de: "Freeware, proprietär" }, source: "https://www.irfanview.com/eula.htm" }
           - { text: { en: "GPLv3 (Classic), paid Pro", de: "GPLv3 (Classic), Pro kostenpflichtig" }, source: "https://imageglass.org/pricing" }
           - { text: { en: "freeware, proprietary", de: "Freeware, proprietär" }, source: "https://www.xnview.com/en/xnview-mp/" }
@@ -139,7 +147,7 @@ comparisons:
           - { text: { en: "proprietary, part of Windows", de: "proprietär, Teil von Windows" }, source: "https://apps.microsoft.com/detail/9wzdncrfjbh4" }
       - feature: { en: "Business use", de: "Firmen" }
         cells:
-          - { text: { en: "allowed", de: "erlaubt" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE" }
+          - { text: { en: "allowed", de: "erlaubt" }, source: "https://github.com/amigo-labs/blinzel/blob/main/LICENSE" }
           - { text: { en: "licence required (EUR 15)", de: "Lizenz nötig (15 €)" }, source: "https://www.irfanview.com/eula.htm" }
           - { text: { en: "allowed (Classic)", de: "erlaubt (Classic)" }, source: "https://imageglass.org/license?type=classic" }
           - { text: { en: "licence required (from EUR 29)", de: "Lizenz nötig (ab 29 €)" }, source: "https://www.xnview.com/en/xnview-mp/" }
@@ -149,7 +157,7 @@ comparisons:
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://apps.microsoft.com/detail/9wzdncrfjbh4" }
       - feature: { en: "Ads", de: "Werbung" }
         cells:
-          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://www.irfanview.com/faq.htm" }
           - { text: { en: "none", de: "keine" }, source: "https://imageglass.org/classic" }
           - { text: { en: "none", de: "keine" }, source: "https://www.xnview.com/en/faq/" }
@@ -159,7 +167,7 @@ comparisons:
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://apps.microsoft.com/detail/9wzdncrfjbh4" }
       - feature: { en: "Telemetry", de: "Telemetrie" }
         cells:
-          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "no personal data", de: "keine personenbezogenen Daten" }, source: "https://www.irfanview.com/privacy_policy.htm" }
           - { text: { en: "anonymous stats with the update check, opt-out", de: "anonyme Statistik beim Update-Check, abschaltbar" }, source: "https://imageglass.org/privacy" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://www.xnview.com/en/xnview-mp/" }
@@ -169,7 +177,7 @@ comparisons:
           - { text: { en: "yes (Windows diagnostic data)", de: "ja (Windows-Diagnosedaten)" }, source: "https://www.microsoft.com/en-us/privacy/privacystatement" }
       - feature: { en: "Native ARM64", de: "ARM64 nativ" }
         cells:
-          - { mark: yes, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { mark: yes, source: "https://github.com/amigo-labs/blinzel" }
           - { mark: yes, source: "https://www.irfanview.com/arm64.htm" }
           - { mark: yes, note: "MSIX/ZIP", source: "https://github.com/d2phap/ImageGlass/releases/tag/10.0.6.906" }
           - { mark: no, source: "https://newsgroup.xnview.com/viewtopic.php?t=51463" }
@@ -179,7 +187,7 @@ comparisons:
           - { mark: yes, source: "https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9WZDNCRFJBH4&market=US&languages=en-US" }
       - feature: "Download"
         cells:
-          - { text: { en: "10.4 MB (one executable)", de: "10,4 MB (eine Exe)" }, source: "https://github.com/amigo-labs/amigo-blinzel/releases/tag/v1.2.1" }
+          - { text: { en: "10.9 MB (one executable)", de: "10,9 MB (eine Exe)" }, source: "https://github.com/amigo-labs/blinzel/releases/tag/v1.9.0" }
           - { text: { en: "4.3 MB (+ 30.1 MB plugins)", de: "4,3 MB (+ 30,1 MB Plugins)" }, source: "https://www.irfanview.com/64bit.htm" }
           - { text: { en: "35.4 MB", de: "35,4 MB" }, source: "https://github.com/d2phap/ImageGlass/releases/tag/10.0.6.906" }
           - { text: { en: "69.1 MB", de: "69,1 MB" }, source: "https://download.xnview.com/XnViewMP-win-x64.exe" }
@@ -189,7 +197,7 @@ comparisons:
           - { text: { en: "preinstalled", de: "vorinstalliert" }, source: "https://apps.microsoft.com/detail/9wzdncrfjbh4" }
       - feature: { en: "Colour profiles", de: "Farbprofile" }
         cells:
-          - { text: { en: "embedded + monitor", de: "eingebettet + Monitor" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "embedded + monitor", de: "eingebettet + Monitor" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "embedded (plugin), monitor not documented", de: "eingebettet (Plugin), Monitor nicht belegt" }, source: "https://www.irfanview.com/plugins.htm" }
           - { text: { en: "embedded + monitor", de: "eingebettet + Monitor" }, source: "https://github.com/d2phap/ImageGlass/blob/develop/source/ImageGlass.Lib/Settings/Config.cs" }
           - { text: { en: "embedded, monitor not documented", de: "eingebettet, Monitor nicht belegt" }, source: "https://www.xnview.com/en/faq/" }
@@ -199,7 +207,7 @@ comparisons:
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://blogs.windows.com/windowsexperience/2026/10/15/meet-the-new-photos-app-on-windows-11/" }
       - feature: "HEIC"
         cells:
-          - { text: { en: "Windows codec", de: "Windows-Codec" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "Windows codec", de: "Windows-Codec" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "plugin / Windows codec", de: "Plugin / Windows-Codec" }, source: "https://www.irfanview.com/faq.htm" }
           - { mark: yes, source: "https://imageglass.org/docs/supported-formats" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
@@ -209,7 +217,7 @@ comparisons:
           - { text: { en: "Windows codec (extension)", de: "Windows-Codec (Erweiterung)" }, source: "https://apps.microsoft.com/detail/9PMMSR1CGPWG" }
       - feature: "AVIF"
         cells:
-          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/amigo-blinzel/tree/main/crates/blinzel-core/src/decode" }
+          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/blinzel/tree/main/crates/blinzel-core/src/decode" }
           - { text: { en: "plugin", de: "Plugin" }, source: "https://www.irfanview.com/main_formats.htm" }
           - { mark: yes, source: "https://imageglass.org/docs/supported-formats" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
@@ -219,7 +227,7 @@ comparisons:
           - { text: { en: "Windows codec (extension)", de: "Windows-Codec (Erweiterung)" }, source: "https://apps.microsoft.com/detail/9PMMSR1CGPWG" }
       - feature: "JPEG XL"
         cells:
-          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/amigo-blinzel/tree/main/crates/blinzel-core/src/decode" }
+          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/blinzel/tree/main/crates/blinzel-core/src/decode" }
           - { text: { en: "plugin", de: "Plugin" }, source: "https://www.irfanview.com/plugins.htm" }
           - { mark: yes, source: "https://imageglass.org/docs/supported-formats" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
@@ -229,7 +237,7 @@ comparisons:
           - { text: { en: "Windows codec (extension)", de: "Windows-Codec (Erweiterung)" }, source: "https://apps.microsoft.com/detail/9MZPRTH5C0TB" }
       - feature: "WebP"
         cells:
-          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/amigo-blinzel/tree/main/crates/blinzel-core/src/decode" }
+          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/blinzel/tree/main/crates/blinzel-core/src/decode" }
           - { text: { en: "plugin", de: "Plugin" }, source: "https://www.irfanview.com/main_formats.htm" }
           - { mark: yes, source: "https://imageglass.org/docs/supported-formats" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
@@ -239,7 +247,7 @@ comparisons:
           - { text: { en: "Windows codec (extension)", de: "Windows-Codec (Erweiterung)" }, source: "https://apps.microsoft.com/detail/9PG2DK419DRG" }
       - feature: "RAW"
         cells:
-          - { text: { en: "Windows codec", de: "Windows-Codec" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "Windows codec", de: "Windows-Codec" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "plugin", de: "Plugin" }, source: "https://www.irfanview.com/plugins.htm" }
           - { mark: yes, source: "https://imageglass.org/docs/supported-formats" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
@@ -251,7 +259,7 @@ comparisons:
     intro: { en: "Every entry links its source (the maker's website, documentation, App Store page, release notes or source code); what could not be confirmed there reads “not documented”. “macOS codec” means the program reads the format through Apple's ImageIO. Download is the size of the macOS download. Please report corrections as an issue on GitHub.", de: "Jede Angabe verlinkt ihre Quelle (Website, Dokumentation, App Store, Release-Notizen oder Quellcode des Herstellers); was sich dort nicht belegen ließ, steht als „nicht belegt“. „macOS-Codec“ heißt: Das Programm liest das Format über Apples ImageIO. Download ist die Größe des macOS-Downloads. Korrekturen bitte als Issue auf GitHub." }
     asOf: 2026-10-26
     tools:
-      - { name: "amigo-blinzel", own: true }
+      - { name: "Blinzel", own: true }
       - { name: { en: "Preview", de: "Vorschau" } }
       - { name: "XnView MP" }
       - { name: "qView" }
@@ -261,7 +269,7 @@ comparisons:
     rows:
       - feature: { en: "Checked version", de: "Geprüfte Version" }
         cells:
-          - { text: { en: "1.2.1 (2026-10-29)", de: "1.2.1 (29.10.2026)" }, source: "https://github.com/amigo-labs/amigo-blinzel/releases/tag/v1.2.1" }
+          - { text: { en: "1.9.0 (2026-11-21)", de: "1.9.0 (21.11.2026)" }, source: "https://github.com/amigo-labs/blinzel/releases/tag/v1.9.0" }
           - { text: { en: "macOS 27.0.1 (2026-09-28)", de: "macOS 27.0.1 (28.09.2026)" }, source: "https://support.apple.com/en-us/100100" }
           - { text: { en: "1.12.2 (2026-10-12)", de: "1.12.2 (12.10.2026)" }, source: "https://www.xnview.com/en/xnview-mp/" }
           - { text: { en: "7.1 (2025-07-26)", de: "7.1 (26.07.2025)" }, source: "https://github.com/jurplel/qView/releases/tag/7.1" }
@@ -270,7 +278,7 @@ comparisons:
           - { text: { en: "1.6.2 (2026-06-17)", de: "1.6.2 (17.06.2026)" }, source: "https://blyt.net/phxslides/" }
       - feature: { en: "Licence", de: "Lizenz" }
         cells:
-          - { text: "MIT", source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE" }
+          - { text: "MIT", source: "https://github.com/amigo-labs/blinzel/blob/main/LICENSE" }
           - { text: { en: "proprietary, part of macOS", de: "proprietär, Teil von macOS" }, source: "https://www.apple.com/legal/sla/docs/macOS27.pdf" }
           - { text: { en: "freeware, proprietary", de: "Freeware, proprietär" }, source: "https://www.xnview.com/en/xnview-mp/" }
           - { text: "GPL-3.0", source: "https://github.com/jurplel/qView/blob/master/LICENSE" }
@@ -279,7 +287,7 @@ comparisons:
           - { text: "CC BY-NC-SA 4.0", source: "https://blyt.net/phxslides/" }
       - feature: { en: "Business use", de: "Firmen" }
         cells:
-          - { text: { en: "allowed", de: "erlaubt" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE" }
+          - { text: { en: "allowed", de: "erlaubt" }, source: "https://github.com/amigo-labs/blinzel/blob/main/LICENSE" }
           - { text: { en: "allowed", de: "erlaubt" }, source: "https://www.apple.com/legal/sla/docs/macOS27.pdf" }
           - { text: { en: "licence required (from EUR 29)", de: "Lizenz nötig (ab 29 €)" }, source: "https://www.xnview.com/en/xnview-mp/" }
           - { text: { en: "allowed", de: "erlaubt" }, source: "https://github.com/jurplel/qView/blob/master/LICENSE" }
@@ -288,7 +296,7 @@ comparisons:
           - { mark: no, note: { en: "non-commercial only", de: "nur nicht-kommerziell" }, source: "https://blyt.net/phxslides/" }
       - feature: { en: "Ads", de: "Werbung" }
         cells:
-          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://support.apple.com/guide/preview/open-pdfs-and-images-prvw81f73d4e/mac" }
           - { text: { en: "none", de: "keine" }, source: "https://www.xnview.com/en/faq/" }
           - { text: { en: "none", de: "keine" }, source: "https://github.com/jurplel/qView" }
@@ -297,7 +305,7 @@ comparisons:
           - { text: { en: "none", de: "keine" }, source: "https://github.com/gobbledegook/creevey" }
       - feature: { en: "Telemetry", de: "Telemetrie" }
         cells:
-          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: { en: "none", de: "keine" }, source: "https://github.com/amigo-labs/blinzel" }
           - { text: { en: "Mac Analytics, opt-in", de: "Mac-Analyse, nur mit Zustimmung" }, source: "https://support.apple.com/guide/mac-help/share-analytics-information-mac-mh27990/mac" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://www.xnview.com/en/xnview-mp/" }
           - { text: { en: "none (update check off by default)", de: "keine (Update-Check standardmäßig aus)" }, source: "https://github.com/jurplel/qView/blob/7.1/src/settingsmanager.cpp" }
@@ -306,7 +314,7 @@ comparisons:
           - { text: { en: "none (weekly update check, on by default)", de: "keine (wöchentlicher Update-Check, standardmäßig an)" }, source: "https://github.com/gobbledegook/creevey/blob/master/DYVersChecker.m" }
       - feature: { en: "Native on Apple silicon", de: "Apple Silicon nativ" }
         cells:
-          - { mark: yes, note: { en: "universal", de: "Universal" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-release/src/macos.rs" }
+          - { mark: yes, note: { en: "universal", de: "Universal" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-release/src/macos.rs" }
           - { mark: yes, source: "https://support.apple.com/en-us/127455" }
           - { mark: yes, note: { en: "Universal DMG", de: "Universal-DMG" }, source: "https://www.xnview.com/en/xnview-mp/" }
           - { mark: yes, note: "universal", source: "https://github.com/jurplel/qView/blob/7.1/dist/scripts/build.ps1" }
@@ -315,7 +323,7 @@ comparisons:
           - { mark: yes, source: "https://blyt.net/phxslides/version.html" }
       - feature: "Download"
         cells:
-          - { text: { en: "8.1 MB (app bundle as ZIP)", de: "8,1 MB (App-Bundle als ZIP)" }, source: "https://github.com/amigo-labs/amigo-blinzel/releases/tag/v1.2.1" }
+          - { text: { en: "8.5 MB (app bundle as ZIP)", de: "8,5 MB (App-Bundle als ZIP)" }, source: "https://github.com/amigo-labs/blinzel/releases/tag/v1.9.0" }
           - { text: { en: "preinstalled", de: "vorinstalliert" }, source: "https://www.apple.com/legal/sla/docs/macOS27.pdf" }
           - { text: { en: "136.7 MB", de: "136,7 MB" }, source: "https://download.xnview.com/XnViewMP-mac.dmg" }
           - { text: { en: "43.1 MB", de: "43,1 MB" }, source: "https://github.com/jurplel/qView/releases/tag/7.1" }
@@ -324,7 +332,7 @@ comparisons:
           - { text: { en: "0.9 MB", de: "0,9 MB" }, source: "https://blyt.net/phxslides/phoenix-slides-162.dmg" }
       - feature: { en: "Colour profiles", de: "Farbprofile" }
         cells:
-          - { text: { en: "embedded + monitor", de: "eingebettet + Monitor" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-app/src/macos/color.rs" }
+          - { text: { en: "embedded + monitor", de: "eingebettet + Monitor" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-app/src/macos/color.rs" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://support.apple.com/guide/preview/apply-a-color-profile-to-an-image-prvw41540291/mac" }
           - { text: { en: "embedded, monitor not documented", de: "eingebettet, Monitor nicht belegt" }, source: "https://www.xnview.com/en/faq/" }
           - { text: { en: "embedded + monitor", de: "eingebettet + Monitor" }, source: "https://github.com/jurplel/qView/blob/7.1/src/qvimagecore.cpp" }
@@ -333,7 +341,7 @@ comparisons:
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://github.com/gobbledegook/creevey/blob/master/DYImageCache.m" }
       - feature: "HEIC"
         cells:
-          - { text: { en: "macOS codec (hardware)", de: "macOS-Codec (Hardware)" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-app/src/macos/imageio.rs" }
+          - { text: { en: "macOS codec (hardware)", de: "macOS-Codec (Hardware)" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-app/src/macos/imageio.rs" }
           - { mark: yes, source: "https://support.apple.com/en-us/116944" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
           - { text: { en: "plugin (bundled)", de: "Plugin (mitgeliefert)" }, source: "https://github.com/jurplel/qView/blob/7.1/dist/scripts/macdeploy.sh" }
@@ -342,7 +350,7 @@ comparisons:
           - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://github.com/gobbledegook/creevey/blob/master/README.md" }
       - feature: "AVIF"
         cells:
-          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/amigo-blinzel/tree/main/crates/blinzel-core/src/decode" }
+          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/blinzel/tree/main/crates/blinzel-core/src/decode" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://support.apple.com/guide/preview/prvw1012/mac" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
           - { text: { en: "plugin (bundled)", de: "Plugin (mitgeliefert)" }, source: "https://github.com/jurplel/kimageformats-binaries/blob/master/pwsh/get-vcpkg-deps.ps1" }
@@ -351,7 +359,7 @@ comparisons:
           - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://github.com/gobbledegook/creevey/blob/master/CreeveyController.m" }
       - feature: "JPEG XL"
         cells:
-          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/amigo-blinzel/tree/main/crates/blinzel-core/src/decode" }
+          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/blinzel/tree/main/crates/blinzel-core/src/decode" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://support.apple.com/guide/preview/prvw1012/mac" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
           - { text: { en: "plugin (bundled)", de: "Plugin (mitgeliefert)" }, source: "https://github.com/jurplel/kimageformats-binaries/blob/master/pwsh/buildkimageformats.ps1" }
@@ -360,7 +368,7 @@ comparisons:
           - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://github.com/gobbledegook/creevey/blob/master/CreeveyController.m" }
       - feature: "WebP"
         cells:
-          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/amigo-blinzel/tree/main/crates/blinzel-core/src/decode" }
+          - { text: { en: "own decoder", de: "eigener Decoder" }, source: "https://github.com/amigo-labs/blinzel/tree/main/crates/blinzel-core/src/decode" }
           - { text: { en: "not documented", de: "nicht belegt" }, source: "https://support.apple.com/guide/preview/prvw1012/mac" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
           - { mark: yes, source: "https://interversehq.com/qview/" }
@@ -369,7 +377,7 @@ comparisons:
           - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://github.com/gobbledegook/creevey/blob/master/README.md" }
       - feature: "RAW"
         cells:
-          - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-app/src/macos/imageio.rs" }
+          - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-app/src/macos/imageio.rs" }
           - { text: { en: "macOS codec", de: "macOS-Codec" }, source: "https://support.apple.com/en-us/127493" }
           - { mark: yes, source: "https://www.xnview.com/en/faq/" }
           - { text: { en: "plugin (bundled)", de: "Plugin (mitgeliefert)" }, source: "https://github.com/jurplel/kimageformats-binaries/blob/master/pwsh/get-vcpkg-deps.ps1" }
@@ -380,7 +388,7 @@ comparisons:
     intro: { en: "So far only the speed against ImageMagick is measured, on the same files: 8.6 instead of 2.1 photos per second (`blinzel-bench batch`, 12 MP to 1920 px, 4 cores). Every entry links its source (the maker's website, documentation, release notes or source code); what could not be confirmed there reads “not documented”. Please report corrections as an issue on GitHub.", de: "Gemessen ist bisher nur das Tempo gegenüber ImageMagick, auf denselben Dateien: 8,6 statt 2,1 Fotos pro Sekunde (`blinzel-bench batch`, 12 MP auf 1920 px, 4 Kerne). Jede Angabe verlinkt ihre Quelle (Website, Dokumentation, Release-Notizen oder Quellcode des Herstellers); was sich dort nicht belegen ließ, steht als „nicht belegt“. Korrekturen bitte als Issue auf GitHub." }
     asOf: 2026-10-29
     tools:
-      - { name: "amigo-blinzel", own: true }
+      - { name: "Blinzel", own: true }
       - { name: "PowerToys Image Resizer" }
       - { name: "XnConvert" }
       - { name: { en: "IrfanView (batch conversion)", de: "IrfanView (Batch-Konvertierung)" } }
@@ -390,7 +398,7 @@ comparisons:
     rows:
       - feature: { en: "Checked version", de: "Geprüfte Version" }
         cells:
-          - { text: { en: "1.2.1 (2026-10-29)", de: "1.2.1 (29.10.2026)" }, source: "https://github.com/amigo-labs/amigo-blinzel/releases/tag/v1.2.1" }
+          - { text: { en: "1.9.0 (2026-11-21)", de: "1.9.0 (21.11.2026)" }, source: "https://github.com/amigo-labs/blinzel/releases/tag/v1.9.0" }
           - { text: { en: "0.102.3001 (2026-10-27)", de: "0.102.3001 (27.10.2026)" }, source: "https://github.com/microsoft/PowerToys/releases/tag/v0.102.3001" }
           - { text: { en: "1.118.0 (2026-10-12)", de: "1.118.0 (12.10.2026)" }, source: "https://www.xnview.com/en/xnconvert/" }
           - { text: { en: "4.76 (2026-09-18)", de: "4.76 (18.09.2026)" }, source: "https://www.irfanview.com/main_history.htm" }
@@ -399,7 +407,7 @@ comparisons:
           - { text: { en: "8.18.7 (2026-09-26)", de: "8.18.7 (26.09.2026)" }, source: "https://github.com/libvips/libvips/releases/tag/v8.18.7" }
       - feature: { en: "Platforms", de: "Plattformen" }
         cells:
-          - { text: "Windows, macOS, Linux", source: "https://github.com/amigo-labs/amigo-blinzel" }
+          - { text: "Windows, macOS, Linux", source: "https://github.com/amigo-labs/blinzel" }
           - { text: "Windows", source: "https://learn.microsoft.com/en-us/windows/powertoys/image-resizer" }
           - { text: "Windows, macOS, Linux", source: "https://www.xnview.com/en/xnconvert/" }
           - { text: "Windows", source: "https://www.irfanview.com/main_what_is_engl.htm" }
@@ -408,7 +416,7 @@ comparisons:
           - { text: "Windows, macOS, Linux", source: "https://www.libvips.org/install.html" }
       - feature: { en: "Licence", de: "Lizenz" }
         cells:
-          - { text: "MIT", source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/LICENSE" }
+          - { text: "MIT", source: "https://github.com/amigo-labs/blinzel/blob/main/LICENSE" }
           - { text: "MIT", source: "https://github.com/microsoft/PowerToys/blob/v0.102.3001/LICENSE" }
           - { text: { en: "freeware (private, education), business: licence from €15", de: "Freeware (privat, Bildung), Firmen: Lizenz ab 15 €" }, source: "https://www.xnview.com/en/xnconvert/" }
           - { text: { en: "freeware (private, education), business: licence (€15)", de: "Freeware (privat, Bildung), Firmen: Lizenz (15 €)" }, source: "https://www.irfanview.com/main_what_is_engl.htm" }
@@ -417,7 +425,7 @@ comparisons:
           - { text: "LGPL-2.1", source: "https://github.com/libvips/libvips/blob/v8.18.7/LICENSE" }
       - feature: { en: "Interface", de: "Bedienung" }
         cells:
-          - { text: { en: "GUI (dialog in the viewer)", de: "GUI (Dialog im Viewer)" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-ui/src/batch_dialog.rs" }
+          - { text: { en: "GUI (dialog in the viewer)", de: "GUI (Dialog im Viewer)" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-ui/src/batch_dialog.rs" }
           - { text: { en: "Explorer context menu, GUI, command line", de: "Explorer-Kontextmenü, GUI, Kommandozeile" }, source: "https://learn.microsoft.com/en-us/windows/powertoys/image-resizer" }
           - { text: "GUI", source: "https://www.xnview.com/en/batch-image-converter/" }
           - { text: { en: "GUI, command line, Explorer context menu (plugin)", de: "GUI, Kommandozeile, Explorer-Kontextmenü (Plugin)" }, source: ["https://www.irfanview.com/history_old.htm", "https://www.irfanview.com/plugins.htm"] }
@@ -426,7 +434,7 @@ comparisons:
           - { text: { en: "command line", de: "Kommandozeile" }, source: "https://www.libvips.org/API/current/using-vipsthumbnail.html" }
       - feature: { en: "Output", de: "Ausgabe" }
         cells:
-          - { text: "JPEG, PNG, WebP, AVIF", source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-core/src/batch/encode.rs" }
+          - { text: "JPEG, PNG, WebP, AVIF", source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-core/src/batch/encode.rs" }
           - { text: { en: "JPEG, PNG (source format)", de: "JPEG, PNG (Format der Quelle)" }, source: "https://github.com/microsoft/PowerToys/blob/v0.102.3001/src/modules/imageresizer/ui/Utilities/CodecHelper.cs" }
           - { text: "JPEG, PNG, WebP, AVIF", source: "https://www.xnview.com/en/batch-image-converter/" }
           - { text: { en: "JPEG, PNG, WebP (plugin)", de: "JPEG, PNG, WebP (Plugin)" }, source: "https://www.irfanview.com/main_formats.htm" }
@@ -435,7 +443,7 @@ comparisons:
           - { text: { en: "JPEG, PNG, WebP, AVIF (depending on build)", de: "JPEG, PNG, WebP, AVIF (je nach Build)" }, source: "https://github.com/libvips/libvips/blob/v8.18.7/README.md" }
       - feature: { en: "Size modes", de: "Größenmodi" }
         cells:
-          - { text: { en: "long edge, width, height, fit in box, fill box (crop), percent", de: "lange Kante, Breite, Höhe, Rahmen, Rahmen füllen (Zuschnitt), Prozent" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-core/src/batch/mod.rs" }
+          - { text: { en: "long edge, width, height, fit in box, fill box (crop), percent", de: "lange Kante, Breite, Höhe, Rahmen, Rahmen füllen (Zuschnitt), Prozent" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-core/src/batch/mod.rs" }
           - { text: { en: "width, height, fit in box, fill box (crop), stretch, percent", de: "Breite, Höhe, Rahmen, Rahmen füllen (Zuschnitt), Strecken, Prozent" }, source: "https://learn.microsoft.com/en-us/windows/powertoys/image-resizer#sizes" }
           - { text: { en: "long edge, short edge, width, height, fit in box, fill box (crop not documented), megapixels, percent", de: "lange Kante, kurze Kante, Breite, Höhe, Rahmen, Rahmen füllen (Zuschnitt nicht belegt), Megapixel, Prozent" }, source: ["https://www.xnview.com/en/how-to-batch-convert-and-batch-process/", "https://www.xnview.com/en/batch-image-converter/"] }
           - { text: { en: "long edge, short edge, fit in box (maximum size), megapixels", de: "lange Kante, kurze Kante, Rahmen (Höchstmaße), Megapixel" }, source: "https://www.irfanview.com/history_old.htm" }
@@ -444,7 +452,7 @@ comparisons:
           - { text: { en: "width, height, fit in box, fill box (crop)", de: "Breite, Höhe, Rahmen, Rahmen füllen (Zuschnitt)" }, source: "https://www.libvips.org/API/current/using-vipsthumbnail.html" }
       - feature: { en: "Keep EXIF", de: "EXIF behalten" }
         cells:
-          - { mark: yes, note: { en: "size and orientation updated", de: "Maße und Ausrichtung angepasst" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-core/src/batch/meta.rs" }
+          - { mark: yes, note: { en: "size and orientation updated", de: "Maße und Ausrichtung angepasst" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-core/src/batch/meta.rs" }
           - { mark: yes, source: "https://github.com/microsoft/PowerToys/blob/v0.102.3001/src/modules/imageresizer/ui/Models/ResizeOperation.cs" }
           - { mark: yes, source: "https://www.xnview.com/en/batch-image-converter/" }
           - { mark: yes, note: { en: "JPEG save option", de: "JPEG-Speicheroption" }, source: "https://www.irfanview.com/faq.htm" }
@@ -453,7 +461,7 @@ comparisons:
           - { mark: yes, source: "https://www.libvips.org/API/current/flags.ForeignKeep.html" }
       - feature: { en: "Remove GPS", de: "GPS entfernen" }
         cells:
-          - { mark: yes, note: { en: "on its own", de: "einzeln" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-core/src/batch/meta.rs" }
+          - { mark: yes, note: { en: "on its own", de: "einzeln" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-core/src/batch/meta.rs" }
           - { text: { en: "only with all metadata", de: "nur mit allen Metadaten" }, source: "https://github.com/microsoft/PowerToys/blob/v0.102.3001/src/modules/imageresizer/ui/Models/ResizeOperation.cs" }
           - { mark: yes, source: "https://www.xnview.com/en/batch-image-converter/" }
           - { text: { en: "not documented", de: "nicht belegt" } }
@@ -462,7 +470,7 @@ comparisons:
           - { text: { en: "with all EXIF data (keep), on its own not documented", de: "mit allen EXIF-Daten (keep), einzeln nicht belegt" }, source: "https://www.libvips.org/API/current/flags.ForeignKeep.html" }
       - feature: { en: "Keep colour profile", de: "Farbprofil behalten" }
         cells:
-          - { mark: yes, note: { en: "also in WebP and AVIF", de: "auch in WebP und AVIF" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-core/src/batch/encode.rs" }
+          - { mark: yes, note: { en: "also in WebP and AVIF", de: "auch in WebP und AVIF" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-core/src/batch/encode.rs" }
           - { text: { en: "PNG yes, JPEG no", de: "PNG ja, JPEG nein" }, source: "https://github.com/microsoft/PowerToys/blob/v0.102.3001/src/modules/imageresizer/ui/Models/ResizeOperation.cs" }
           - { text: { en: "not documented", de: "nicht belegt" } }
           - { text: { en: "not documented", de: "nicht belegt" } }
@@ -471,7 +479,7 @@ comparisons:
           - { mark: yes, source: "https://www.libvips.org/API/current/flags.ForeignKeep.html" }
       - feature: { en: "Name pattern", de: "Namensmuster" }
         cells:
-          - { text: { en: "placeholders, preview old → new", de: "Platzhalter, Vorschau alt → neu" }, source: "https://github.com/amigo-labs/amigo-blinzel/blob/main/crates/blinzel-core/src/batch/naming.rs" }
+          - { text: { en: "placeholders, preview old → new", de: "Platzhalter, Vorschau alt → neu" }, source: "https://github.com/amigo-labs/blinzel/blob/main/crates/blinzel-core/src/batch/naming.rs" }
           - { text: { en: "placeholders %1–%6; preview not documented", de: "Platzhalter %1–%6; Vorschau nicht belegt" }, source: "https://learn.microsoft.com/en-us/windows/powertoys/image-resizer#file" }
           - { text: { en: "pattern with counter, date, metadata; preview not documented", de: "Muster mit Zähler, Datum, Metadaten; Vorschau nicht belegt" }, source: "https://www.xnview.com/en/batch-image-converter/" }
           - { text: { en: "placeholders ($N etc.), test run when renaming", de: "Platzhalter ($N u. a.), Testlauf beim Umbenennen" }, source: ["https://www.irfanview.com/faq.htm", "https://www.irfanview.com/history_old.htm"] }
@@ -516,11 +524,11 @@ downloads:
       en: |
         The file is viewer and installer in one and installs for you only, without administrator rights, to `%LOCALAPPDATA%\Programs\amigo-blinzel`.
 
-        The file is not signed with a code signing certificate, so Windows SmartScreen shows “Windows protected your PC” at the first start: click *More info*, then *Run anyway*. To make amigo-blinzel the default for images, use Windows Settings; the setup opens the page if you like. Uninstall: Settings → Apps → Installed apps.
+        The file is not signed with a code signing certificate, so Windows SmartScreen shows “Windows protected your PC” at the first start: click *More info*, then *Run anyway*. To make Blinzel the default for images, use Windows Settings; the setup opens the page if you like. Uninstall: Settings → Apps → Installed apps.
       de: |
         Die Datei ist Viewer und Installer zugleich und installiert sich nur für dich, ohne Administratorrechte, nach `%LOCALAPPDATA%\Programs\amigo-blinzel`.
 
-        Die Datei ist nicht mit einem Code-Signing-Zertifikat signiert. Windows SmartScreen zeigt deshalb beim ersten Start „Der Computer wurde durch Windows geschützt“: auf *Weitere Informationen* und dann *Trotzdem ausführen* klicken. Als Standard-App für Bilder legst du amigo-blinzel danach in den Windows-Einstellungen fest; das Setup öffnet die Seite auf Wunsch. Deinstallieren: Einstellungen → Apps → Installierte Apps.
+        Die Datei ist nicht mit einem Code-Signing-Zertifikat signiert. Windows SmartScreen zeigt deshalb beim ersten Start „Der Computer wurde durch Windows geschützt“: auf *Weitere Informationen* und dann *Trotzdem ausführen* klicken. Als Standard-App für Bilder legst du Blinzel danach in den Windows-Einstellungen fest; das Setup öffnet die Seite auf Wunsch. Deinstallieren: Einstellungen → Apps → Installierte Apps.
     macos:
       en: |
         Open the DMG and drag `amigo-blinzel.app` onto the Applications folder.
@@ -561,8 +569,8 @@ downloads:
       en: |
         **Checksums:** the checksums of all files are in SHA256SUMS, signed with the project's release key. On Windows: `Get-FileHash amigo-blinzel-setup-x64.exe`; on macOS and Linux: `shasum -a 256` or `sha256sum`.
 
-        **Updates:** amigo-blinzel asks GitHub at most once a day whether there is a new version and installs it silently; it takes effect at the next start. To turn it off: `auto_update = false` in `settings.toml`, on Windows in `%APPDATA%\amigo-blinzel`, on macOS in `~/Library/Application Support/amigo-blinzel`, on Linux in `~/.config/amigo-blinzel`.
+        **Updates:** Blinzel asks GitHub at most once a day whether there is a new version and installs it silently; it takes effect at the next start. To turn it off: `auto_update = false` in `settings.toml`, on Windows in `%APPDATA%\amigo-blinzel`, on macOS in `~/Library/Application Support/amigo-blinzel`, on Linux in `~/.config/amigo-blinzel`.
       de: |
         **Prüfsummen:** Die Prüfsummen aller Dateien stehen in SHA256SUMS, signiert mit dem Release-Schlüssel des Projekts. Unter Windows: `Get-FileHash amigo-blinzel-setup-x64.exe`, unter macOS und Linux: `shasum -a 256` bzw. `sha256sum`.
 
-        **Updates:** amigo-blinzel prüft höchstens einmal am Tag bei GitHub, ob es eine neue Version gibt, und installiert sie still; aktiv wird sie beim nächsten Start. Abschalten: `auto_update = false` in der Datei `settings.toml`, unter Windows in `%APPDATA%\amigo-blinzel`, unter macOS in `~/Library/Application Support/amigo-blinzel`, unter Linux in `~/.config/amigo-blinzel`.
+        **Updates:** Blinzel prüft höchstens einmal am Tag bei GitHub, ob es eine neue Version gibt, und installiert sie still; aktiv wird sie beim nächsten Start. Abschalten: `auto_update = false` in der Datei `settings.toml`, unter Windows in `%APPDATA%\amigo-blinzel`, unter macOS in `~/Library/Application Support/amigo-blinzel`, unter Linux in `~/.config/amigo-blinzel`.

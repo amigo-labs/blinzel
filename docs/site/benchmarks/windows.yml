@@ -12,7 +12,7 @@ unit: ms
 machine:
   en: "AMD Ryzen 7 PRO 6850H (16 logical cores), 31 GB memory, AMD Radeon Graphics, 3 monitors (main 1920×1080), Windows build 26100"
   de: "AMD Ryzen 7 PRO 6850H (16 logische Kerne), 31 GB Arbeitsspeicher, AMD Radeon Graphics, 3 Monitore (Hauptmonitor 1920×1080), Windows-Build 26100"
-method: https://github.com/amigo-labs/amigo-blinzel/blob/main/docs/specs/competitive-benchmark.md
+method: https://github.com/amigo-labs/blinzel/blob/main/docs/specs/competitive-benchmark.md
 groups:
   - label: { en: "Open (warm)", de: "Öffnen (warm)" }
     results:

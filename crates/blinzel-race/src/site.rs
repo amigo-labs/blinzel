@@ -12,7 +12,7 @@ use crate::corpus;
 
 /// Where the site links "method".
 const METHOD: &str =
-    "https://github.com/amigo-labs/amigo-blinzel/blob/main/docs/specs/competitive-benchmark.md";
+    "https://github.com/amigo-labs/blinzel/blob/main/docs/specs/competitive-benchmark.md";
 
 /// The viewer the site highlights as its own.
 const OWN: &str = "amigo-blinzel";
@@ -442,7 +442,7 @@ unit: ms
 machine:
   en: "Apple M2 (8 logical cores), 16 GB memory, Apple M2, 1 monitor (2560×1600), macOS 15.1"
   de: "Apple M2 (8 logische Kerne), 16 GB Arbeitsspeicher, Apple M2, 1 Monitor (2560×1600), macOS 15.1"
-method: https://github.com/amigo-labs/amigo-blinzel/blob/main/docs/specs/competitive-benchmark.md
+method: https://github.com/amigo-labs/blinzel/blob/main/docs/specs/competitive-benchmark.md
 groups:
   - label: { en: "Open (warm)", de: "Öffnen (warm)" }
     results:
