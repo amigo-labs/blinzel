@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/amigo-labs/blinzel/compare/v1.9.0...v1.9.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **app:** ask the renamed repository amigo-labs/blinzel for updates ([b911472](https://github.com/amigo-labs/blinzel/commit/b911472e6abd4a6da2d1dc9c9c87cedde1b0ba8e))
+
 ## [1.9.0](https://github.com/amigo-labs/amigo-blinzel/compare/v1.8.0...v1.9.0) (2026-11-21)
 
 
