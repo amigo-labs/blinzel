@@ -39,7 +39,7 @@ This spec moves those colours, radii and control sizes onto the shared theme's d
 
 ## Acceptance criteria
 
-- [ ] AC-01 (always): `crates/blinzel-ui/src/theme.rs` is the Rust module amigo-labs/website generates for Blinzel's accent (`node scripts/theme.ts amigo-labs/amigo-blinzel --rust …`), unedited, and `cargo fmt --all --check` passes with it.
+- [ ] AC-01 (always): `crates/blinzel-ui/src/theme.rs` is the Rust module amigo-labs/website generates for Blinzel's accent (`node scripts/theme.ts amigo-labs/blinzel --rust …`), unedited, and `cargo fmt --all --check` passes with it.
 - [ ] AC-02 (always, CI: site-data): The site-data workflow passes `theme-rust: crates/blinzel-ui/src/theme.rs` to the website's `validate-project` workflow and runs on pull requests that touch that file, so a stale or edited copy fails the check.
 - [ ] AC-03 (always): Every interface colour of `blinzel-ui` outside the cases under "Out of scope" is derived from `theme::DARK` through one conversion from `0xRRGGBB` to `Rgba`; a test over the sources of `blinzel-ui` finds no `Rgba(` literal with a colour other than black or white outside `gfx.rs`, the theme adapter and tests.
 - [ ] AC-04 (always): Dialogs and panels are filled with `surface`, the interface's popup menu with `surface_raised`, both outlined with `border`; primary text is `text`, secondary text `text_secondary`, disabled and hint text `text_muted`.
@@ -56,7 +56,7 @@ This spec moves those colours, radii and control sizes onto the shared theme's d
 
 ## Technical notes
 
-- `theme.rs` is generated (`node scripts/theme.ts ../amigo-blinzel/docs/site/project.yml --rust ../amigo-blinzel/crates/blinzel-ui/src/theme.rs` in a checkout of amigo-labs/website; `--out` needs a folder, a scratch one will do) and never edited. Its `f32` sizes are converted where the interface works in `f64`.
+- `theme.rs` is generated (`node scripts/theme.ts ../blinzel/docs/site/project.yml --rust ../blinzel/crates/blinzel-ui/src/theme.rs` in a checkout of amigo-labs/website; `--out` needs a folder, a scratch one will do) and never edited. Its `f32` sizes are converted where the interface works in `f64`.
 - The adapter belongs next to the widgets (`widgets.rs`, or a small `palette.rs`): `const fn rgb(hex: u32) -> Rgba` and named constants for the roles the interface uses, so call sites keep reading `widgets::PANEL`, `FG`, `DIM`, `FAINT`, `CONTROL`, `CONTROL_HOVER`, `ACCENT`, `DANGER` where that is the smaller change. `popup.rs` and `browse.rs` use the same constants instead of their own copies.
 - The former neutrals were white with alpha over whatever lay behind; the theme's are opaque. Panels keep the slight transparency they have today only if a test or the look needs it; otherwise they are opaque.
 - `blinzel-app` reaches the theme through `blinzel-ui` (`blinzel_ui::theme`); `setup/ui.rs` builds only on Windows (`cargo xwin check`, or the cross-target type-check from the Gotchas).
@@ -81,7 +81,7 @@ This spec moves those colours, radii and control sizes onto the shared theme's d
 
 | AC    | Test | Status | Commit |
 | ----- | ---- | ------ | ------ |
-| AC-01 | `theme_module_is_generated_for_the_project_accent` (`crates/blinzel-ui/src/theme_tests.rs`); `cargo fmt --all --check`; `node scripts/theme.ts ../amigo-blinzel/docs/site/project.yml --check --rust …` in amigo-labs/website (branch `feat/theme-rustfmt`): "up to date" | built |  |
+| AC-01 | `theme_module_is_generated_for_the_project_accent` (`crates/blinzel-ui/src/theme_tests.rs`); `cargo fmt --all --check`; `node scripts/theme.ts ../blinzel/docs/site/project.yml --check --rust …` in amigo-labs/website (branch `feat/theme-rustfmt`): "up to date" | built |  |
 | AC-02 | `site_data_workflow_checks_the_theme_module` (`crates/blinzel-ui/src/theme_tests.rs`); CI: site-data | built |  |
 | AC-03 | `no_colour_literal_outside_the_adapter`, `colour_literals_are_found_also_over_several_lines`, `rgb_converts_a_hex_colour`, `the_adapter_names_the_dark_palettes_roles` (`crates/blinzel-ui/src/theme_tests.rs`) | built |  |
 | AC-04 | `the_adapter_names_the_dark_palettes_roles`, `a_dialog_is_a_surface_panel_with_a_border`, `the_popup_menu_is_a_raised_surface` (`crates/blinzel-ui/src/theme_tests.rs`) | built |  |
