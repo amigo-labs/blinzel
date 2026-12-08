@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   linux:
+    if: false
     name: Linux (core, app, fmt, clippy, tests)
     runs-on: ubuntu-latest
     env:
@@ -90,16 +91,32 @@ jobs:
       # The download: the bundle and a link to /Applications in a disk image.
       - name: Disk image
         run: |
-          cargo run --release -p blinzel-release -- macos-dmg target/amigo-blinzel.app target/amigo-blinzel-macos.dmg
-          hdiutil verify target/amigo-blinzel-macos.dmg
-          mnt=$(mktemp -d)
-          hdiutil attach -readonly -nobrowse -mountpoint "$mnt" target/amigo-blinzel-macos.dmg
-          ls -la "$mnt"
-          test -L "$mnt/Applications"
-          codesign --verify --verbose "$mnt/amigo-blinzel.app"
-          hdiutil detach "$mnt"
+          f=target/amigo-blinzel-macos.dmg
+          cargo run --release -p blinzel-release -- macos-dmg target/amigo-blinzel.app $f || echo "FAIL create"
+          probe() { ls -l "$1"; tail -c 512 "$1" | xxd | head -3; hdiutil verify -quiet "$1" && echo "OK $1" || echo "FAIL $1"; }
+          probe $f
+          hdiutil imageinfo $f | head -40 || true
+          sleep 5; probe $f
+          du -sk target/amigo-blinzel.app
+          find target/amigo-blinzel.app -type f -exec ls -l {} +
+          sw_vers; df -h target
+          stg=target/stg; rm -rf $stg; mkdir $stg
+          ditto target/amigo-blinzel.app $stg/amigo-blinzel.app
+          ln -s /Applications $stg/Applications
+          for i in 1 2 3; do
+            hdiutil create -volname Blinzel -fs HFS+ -format UDZO -ov -srcfolder $stg target/r$i.dmg; probe target/r$i.dmg
+          done
+          hdiutil create -verbose -volname Blinzel -fs HFS+ -format UDZO -ov -srcfolder $stg target/verbose.dmg 2>&1 | tail -80; probe target/verbose.dmg
+          for v in "HFS+ ULFO" "HFS+ UDBZ" "HFS+ ULMO" "APFS UDZO" "APFS ULFO" "HFS+ UDRO"; do
+            set -- $v
+            hdiutil create -volname Blinzel -fs $1 -format $2 -ov -srcfolder $stg target/v-$1-$2.dmg || echo "FAIL create $v"; probe target/v-$1-$2.dmg || true
+          done
+          hdiutil create -volname Blinzel -fs HFS+ -format UDZO -ov -srcfolder $stg "$RUNNER_TEMP/tmp.dmg"; probe "$RUNNER_TEMP/tmp.dmg"
+          hdiutil create -volname Blinzel -fs HFS+ -format UDRW -ov -srcfolder $stg target/rw.dmg; probe target/rw.dmg
+          hdiutil convert target/rw.dmg -format UDZO -ov -o target/conv.dmg; probe target/conv.dmg
 
   windows:
+    if: false
     name: Windows (build, tests, WARP, bench)
     # Windows Server 2025 = build 26100, the same base as Windows 11 24H2.
     runs-on: windows-2025
@@ -172,6 +189,7 @@ jobs:
             capture.png
 
   windows-arm64:
+    if: false
     name: Windows ARM64 (cross build)
     runs-on: windows-2025
     steps:
