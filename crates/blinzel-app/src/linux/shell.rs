@@ -1167,6 +1167,7 @@ pub fn run() -> i32 {
         return 0;
     }
     if same_window(&settings, &args) && super::instance::hand_off(args.file.as_deref()) {
+        super::update::on_hand_off();
         return 0;
     }
     let event_loop = match EventLoop::<UserEvent>::with_user_event().build() {

@@ -84,7 +84,7 @@ Installed copies update themselves silently in the background (`blinzel.md` §2,
 
 ### Rollback
 
-- [ ] AC-20 (state): While a freshly installed version has not shown its first frame, each of its starts is counted; after three such starts the fourth start restores the previous version (keeping the failed one as `.bad`), starts it with the same arguments and exits; a start of any other version, or a first frame, ends the trial.
+- [ ] AC-20 (state): While a freshly installed version has not shown its first frame, each of its starts is counted, except one that hands its file to a running window; after three such starts the fourth start restores the previous version (keeping the failed one as `.bad`), starts it with the same arguments and exits; a start of any other version, or a first frame, ends the trial.
 - [ ] AC-21 (event): When a start finds no update on trial, then the previous version (`blinzel.exe.old`, `blinzel.old` or `.amigo-blinzel-previous.app`) and any `.bad` copy are deleted.
 - [ ] AC-22 (always): The updater state (`last_check`, `pending`, `failed_starts`, the last announced version, and the mark that a version with the update choice has run) survives a write and read unchanged, and an unreadable state file counts as empty.
 - [ ] AC-23 (event, manual: needs a published release and a clean VM): When an installed v0.x.y is left running on a clean machine with a newer signed release published, then it updates itself without user action and the next start runs the new version.

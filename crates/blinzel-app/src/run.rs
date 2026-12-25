@@ -259,6 +259,7 @@ pub fn run() -> i32 {
             if remove_sign_in {
                 resident::set_autostart(false);
             }
+            update::on_hand_off();
             return 0;
         }
     } else if may_hand_off(&args)
@@ -273,6 +274,7 @@ pub fn run() -> i32 {
             },
         )
     {
+        update::on_hand_off();
         return code;
     }
     let file = args.file.clone().filter(|_| !args.resident);
