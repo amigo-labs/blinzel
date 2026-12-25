@@ -132,6 +132,19 @@ pub fn restart_pending(i: Option<impl Installation>) -> bool {
     i.is_some_and(|i| load_state(&i).restart_pending(running_version()))
 }
 
+/// Called when this start handed its file to a running window and exits.
+#[cfg(target_os = "linux")]
+pub fn on_hand_off(i: Option<impl Installation>) {
+    let Some(i) = i else {
+        return;
+    };
+    let mut state = load_state(&i);
+    if state.pending.is_some() {
+        core::on_hand_off(&mut state, running_version());
+        save_state(&i, &state);
+    }
+}
+
 /// Called once after the first frame: the running version works.
 pub fn on_first_frame(i: Option<impl Installation + Send + 'static>) {
     let Some(i) = i else {
@@ -239,8 +252,13 @@ fn check_and_install(i: &impl Installation) -> Result<Outcome, String> {
         Found::Current(v) => return Ok(Outcome::Current(v)),
         Found::New { version, download } => (version, download),
     };
-    i.install(&download)?;
     let mut state = load_state(i);
+    if state.pending == Some(version) {
+        // Already in place from an earlier check of this process. Installing
+        // it again would replace the previous version, the rollback's copy.
+        return Ok(Outcome::Installed(version));
+    }
+    i.install(&download)?;
     state.pending = Some(version);
     state.failed_starts = 0;
     save_state(i, &state);

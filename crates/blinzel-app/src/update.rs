@@ -133,6 +133,18 @@ fn start(
     false
 }
 
+/// Called when this start handed its file to a running window and exits.
+pub fn on_hand_off() {
+    let Some(layout) = installed_layout() else {
+        return;
+    };
+    let mut state = load_state(&layout);
+    if state.pending.is_some() {
+        core::on_hand_off(&mut state, running_version());
+        save_state(&layout, &state);
+    }
+}
+
 /// Called once after the first frame: the running version works.
 pub fn on_first_frame() {
     let _ = std::thread::Builder::new()
@@ -271,13 +283,19 @@ fn check_and_install(layout: &Layout) -> Result<Outcome, String> {
         Found::New { version, download } => (version, download),
     };
 
+    let mut state = load_state(layout);
+    if state.pending == Some(version) {
+        // Already in place from an earlier check of this process. Installing
+        // it again would replace the previous version, the rollback's copy.
+        return Ok(Outcome::Installed(version));
+    }
+
     let dir = layout.cache.join("updates").join(version.to_string());
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let new = dir.join(setup::install::EXE_NAME);
     std::fs::write(&new, &exe).map_err(|e| e.to_string())?;
 
     swap(&layout.exe(), &new, &old_exe(layout))?;
-    let mut state = load_state(layout);
     state.pending = Some(version);
     state.failed_starts = 0;
     save_state(layout, &state);

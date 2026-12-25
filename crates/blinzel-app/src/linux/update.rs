@@ -65,6 +65,10 @@ pub fn on_start() -> bool {
     selfupdate::on_start(installed())
 }
 
+pub fn on_hand_off() {
+    selfupdate::on_hand_off(installed());
+}
+
 pub fn on_first_frame() {
     selfupdate::on_first_frame(installed());
 }

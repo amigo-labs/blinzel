@@ -418,6 +418,15 @@ pub fn on_start(state: &mut State, running: Version) -> StartAction {
     StartAction::Continue
 }
 
+/// Called when this start gave its file to a running window and exits
+/// without a frame of its own: it says nothing about the version on trial,
+/// so [`on_start`]'s count is taken back.
+pub fn on_hand_off(state: &mut State, running: Version) {
+    if state.pending == Some(running) {
+        state.failed_starts = state.failed_starts.saturating_sub(1);
+    }
+}
+
 /// Called after the first frame: the running version works.
 pub fn on_first_frame(state: &mut State) {
     state.pending = None;
@@ -450,6 +459,22 @@ mod tests {
             state(Some(v("1.2.0"))).restart_pending(v("1.3.0")),
             "a rollback"
         );
+    }
+
+    /// AC-20: starts that hand their file to a running window are no failed
+    /// starts, however many there are.
+    #[test]
+    fn a_hand_over_is_no_failed_start() {
+        let v = Version::parse("1.4.0").unwrap();
+        let mut state = State {
+            pending: Some(v),
+            ..State::default()
+        };
+        for _ in 0..10 {
+            assert_eq!(on_start(&mut state, v), StartAction::Continue);
+            on_hand_off(&mut state, v);
+        }
+        assert_eq!((state.pending, state.failed_starts), (Some(v), 0));
     }
 
     #[test]

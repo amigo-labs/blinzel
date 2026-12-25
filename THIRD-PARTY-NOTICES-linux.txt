@@ -3905,7 +3905,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-pin-project-lite 0.2.17 (https://github.com/taiki-e/pin-project-lite)
+pin-project-lite 0.2.19 (https://github.com/taiki-e/pin-project-lite)
 Licence: MIT
 --------------------------------------------------------------------------------
 Copyright (c) the pin-project-lite authors
@@ -4511,7 +4511,7 @@ SOFTWARE.
 
 ================================================================================
 rustix 0.38.44 (https://github.com/bytecodealliance/rustix)
-rustix 1.1.5 (https://github.com/bytecodealliance/rustix)
+rustix 1.1.6 (https://github.com/bytecodealliance/rustix)
 Licence: MIT
 --------------------------------------------------------------------------------
 Copyright (c) Dan Gohman, Jakub Konka
