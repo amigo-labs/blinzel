@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.2](https://github.com/amigo-labs/blinzel/compare/v1.9.1...v1.9.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **app:** don't count a hand-over to a running window as a failed start ([a38dd14](https://github.com/amigo-labs/blinzel/commit/a38dd14ba9d29bede5ae71e9e16bf510f2b52ed7))
+* **app:** don't count a hand-over to a running window as a failed start ([d6300df](https://github.com/amigo-labs/blinzel/commit/d6300dfeb188bc1de86985cbb3e61784d87b01e0))
+
 ## [1.9.1](https://github.com/amigo-labs/blinzel/compare/v1.9.0...v1.9.1) (2026-12-08)
 
 
