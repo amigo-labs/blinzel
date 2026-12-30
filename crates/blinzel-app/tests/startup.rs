@@ -112,7 +112,7 @@ mod linux {
     }
 
     /// AC-02: the decode of the file is queued before the window and the
-    /// GPU device are created. Needs an X server (Xvfb, see AGENTS.md
+    /// GPU device are created. Needs an X server (Xvfb, see ../AGENTS.md
     /// "Display-bound Linux tests run only on Xvfb").
     #[test]
     fn startup_order_queues_the_decode_before_the_window_and_the_device() {

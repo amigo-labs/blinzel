@@ -1,8 +1,6 @@
 # AGENTS.md — amigo-blinzel implementation guide
 
-This file is the operational contract between Claude Code and the amigo-blinzel codebase. It keeps work predictable and **scoped small enough that no single session runs into context limits or timeouts**.
-
-Read this file before starting any task. Re-read Section 3 ("Session management") at the start of every session.
+How to build amigo-blinzel. *What* to build and *why* is in `docs/specs/`. Section numbers are referenced from specs and code comments: keep them stable.
 
 ---
 
@@ -10,9 +8,7 @@ Read this file before starting any task. Re-read Section 3 ("Session management"
 
 amigo-blinzel is an image viewer for Windows, macOS and Linux with one goal: **maximum speed** when opening an image, when flipping through a folder and for thumbnails, measurably faster than every alternative and proven on amigo-labs.dev/blinzel with reproducible benchmarks. One platform-independent interface (`blinzel-ui`) runs inside one native shell per platform: Win32 + Direct3D 11, AppKit + Metal, winit + wgpu.
 
-The design specification lives in **`docs/specs/blinzel.md`**: goal, decisions (§2), the benchmark gate (§3), architecture, platforms, measurements. It is the source of truth for *what* to build and *why*. The feature specs next to it (`docs/specs/<name>.md`) say what each feature does and prove it with tests. This file is the source of truth for *how* to build it.
-
-**Read the relevant section of `docs/specs/blinzel.md` and the feature spec before starting an implementation task.** Load only what is needed.
+The design specification is **`docs/specs/blinzel.md`**: goal, decisions (§2), the benchmark gate (§3), architecture, platforms, measurements. The feature specs next to it (`docs/specs/<name>.md`) say what each feature does and prove it with tests. Read the section and the feature spec a task touches before changing behavior.
 
 ---
 
@@ -20,22 +16,11 @@ The design specification lives in **`docs/specs/blinzel.md`**: goal, decisions (
 
 ### 2.1 Spec-driven
 
-Every implementation task traces back to `docs/specs/blinzel.md` or a feature spec. If a task implies a design decision the design spec does not cover, **stop and update the design spec first**: a row in the decisions table (§2) plus the details in the matching section. Do not improvise architecture.
+A design decision that `docs/specs/blinzel.md` does not cover goes there first: a row in the decisions table (§2) plus the details in the matching section. New features and behavior changes get a feature spec; triage and where knowledge goes: "Spec-driven workflow" below.
 
-New features and behavior changes get a **feature spec** `docs/specs/<name>.md` with testable acceptance criteria, written with `/spec`, built with `/spec-build`, accepted with `/spec-check`. Triage, the two kinds of spec and where knowledge goes: "Spec-driven workflow" below; the project facts the skills use: "Spec workflow profile". Bug fixes, refactorings, tooling and docs need no feature spec.
+### 2.2 Before each commit
 
-### 2.2 Compiler as gatekeeper
-
-For Rust work the compiler is the primary verification tool:
-
-1. State the change in one sentence.
-2. Make the smallest change that could satisfy it.
-3. `cargo check -p <crate>` must pass.
-4. `cargo test -p <crate>` must pass for the changed module.
-5. `cargo clippy -p <crate> --all-targets -- -D warnings` must pass.
-6. Commit.
-
-Never accumulate compiler errors.
+`cargo test -p <crate>` for the crates you changed, then the `fast` gates (rustfmt, clippy for the workspace with `-D warnings`). Every commit builds.
 
 ### 2.3 Test first where sensible
 
@@ -59,60 +44,11 @@ If a commit message needs an "and" between two unrelated changes, split it.
 
 ---
 
-## 3. Session management
+## 3. Commits and pull requests
 
-### 3.1 Pre-flight checklist
+A pull request is one reviewable change, about 400 changed lines not counting generated files and fixtures. A new milestone, platform or crate is split into several feature specs, each with its own pull request. Every commit in it stands on its own.
 
-```text
-[ ] git status is clean (or I have a plan for the dirty state)
-[ ] cargo check passes on the clean checkout
-[ ] I have read the relevant docs/specs/blinzel.md section and feature spec
-[ ] I can state the task in one sentence
-[ ] I can estimate its size: XS / S / M / L
-[ ] If L: STOP. Split into smaller tasks. Do not start.
-```
-
-### 3.2 Task sizing
-
-| Size | Definition | Action |
-| ---- | ---------- | ------ |
-| **XS** | 1 file, ≤ 30 lines | inline, no ceremony |
-| **S** | 1–3 files, ≤ 150 lines | one session, one commit |
-| **M** | 3–6 files, ≤ 400 lines, several commits | one session, plan the commits up front |
-| **L** | 6+ files, or a new module / crate | **split into M tasks** before starting |
-| **XL** | a new milestone or platform | **split into L tasks**, one feature spec each |
-
-A session produces one M task or two to three S tasks, never a single L task.
-
-### 3.3 Stopping points
-
-Stop and yield to human review when:
-
-- A new dependency is added to a `Cargo.toml` (it must pass the benchmark gate, §4, or have a decision in the design spec)
-- The design spec needs a new decision
-- A new public API surface is added to `blinzel-core` or `blinzel-ui` that the spec does not name
-- `unsafe` is added outside a platform shell, FFI binding or SIMD kernel
-- A test was disabled or `#[ignore]`d
-- Three consecutive `cargo check` failures with the same root cause
-- The session has produced ~400 changed lines and a coherent stopping point exists
-
-The state lives in the repository, not in a status file: in a feature spec's `## Evidence`, `## Open questions` and `## Decisions`, otherwise in the commit message.
-
-### 3.4 Resume protocol
-
-1. `git log --oneline -10`
-2. Read the open feature specs the SessionStart hook lists (order: `docs/specs/README.md`)
-3. Read the last commit message and diff
-4. `cargo check && cargo test` must be green before proceeding
-5. State the next task, then run the pre-flight checklist (§3.1)
-
-If `cargo check` is red on a fresh checkout, **fix the build first**.
-
-### 3.5 Context discipline
-
-- **Read minimally.** Use `grep` / `rg`; don't load a whole file for one function.
-- **Don't re-read what you just wrote.**
-- **Don't echo specs into code.** Reference them: `// docs/specs/blinzel.md §5`.
+When you stop with work open, the state goes into the repository: a feature spec's `## Evidence`, `## Open questions` and `## Decisions`, otherwise the commit message. What needs the user before you continue: §12.
 
 ---
 
@@ -262,42 +198,38 @@ For feature-spec work add:
 
 ## 12. When to stop and ask
 
-Stop and ask when:
+Ask before going on with:
 
-- The spec is silent or ambiguous on something that affects the public API or the user-visible behavior
-- Two reasonable implementations exist and the choice is not local
-- A new dependency is needed
-- The task would take more than one session
-- A test fails for a reason that suggests the spec is wrong
-- A measurement contradicts a decision in the design spec
-- Performance work needs an architectural change (a crate boundary, a new thread model)
+- A new dependency in a `Cargo.toml`: it must pass the benchmark gate (§4) or have a decision in the design spec
+- A decision the design spec does not cover: a crate boundary, a new thread model, a public API of `blinzel-core` or `blinzel-ui` or a user-visible behavior the spec leaves open
+- `unsafe` outside a platform shell, FFI binding or SIMD kernel
+- A test that would have to be disabled, `#[ignore]`d or weakened, or one that fails because the spec seems wrong
+- A measurement that contradicts a decision in the design spec
 
-Do not stop for style choices, local refactors, extra tests, documentation or renames within one module.
+Everything else (style, local refactors, extra tests, documentation, renames) is yours to decide.
 
 ---
 
 ## 13. Skills
 
-Skills live in `.agents/skills/` — read by Codex, Gemini CLI, Copilot, Cursor and other agents — and are mirrored to `.claude/skills/` for Claude Code. The spec workflow and `qa` are vendored from [amigo-labs/skills](https://github.com/amigo-labs/skills) (`.agents/skills.json`, `node .agents/sync.mjs`); the workflow rules are the managed block "Spec-driven workflow" below, the project facts they rely on the "Spec workflow profile".
-
-Gate commands: `.agents/gates.json`. Hooks (`.claude/settings.json`, Claude Code only, they need Node.js): SessionStart lists the open feature specs, a guard refuses new suppressions (§9), the Stop hook runs the quick `stop` gates (rustfmt, clippy on the changed crates) after a turn that changed code, and the commit gate runs the `fast` gates before `git commit`.
+All skills here are vendored (`.agents/skills.json`); this repository has none of its own. Rules for them, the gates and the hooks: "Spec-driven workflow" below.
 
 ## Spec workflow profile
 
-The project facts the shared spec skills (`spec`, `spec-build`, `spec-check`, `spec-extract`, `spec-fix`, `qa`) look up by these keys.
+The project facts the shared spec skills look up by these keys.
 
-- **Design spec** — `docs/specs/blinzel.md`: goal, decisions (§2), benchmark gate (§3), architecture, platforms, budgets (§12), measurements (§15). Index: `docs/specs/README.md`.
+- **Design spec** — `docs/specs/blinzel.md`: goal, decisions (§2), benchmark gate (§3), architecture, platforms, milestones with their speed targets (§12), measurements (§15). Index: `docs/specs/README.md`.
 - **Decisions** — a row in the decisions table of `docs/specs/blinzel.md` §2, details in the matching section (§2.1). Measurements go to §15.
-- **Code map** — `blinzel-core` (decoders, EXIF/MPF, batch, thumbnails, update, …), `blinzel-jpeg`; the interface `blinzel-ui`: `App` (`app.rs`), commands (`Cmd`), keys (`App::key`), menu (`menu.rs`), dialogs, settings; the platform shells in `blinzel-app`: Windows (`src/`), `src/linux/`, `src/macos/`; strings in `i18n/*.toml`; benchmarks in `blinzel-bench`; CI steps in `.github/workflows/`. Layout in §14.
-- **Spec questions** — Platforms: Windows, macOS, Linux or all — where may they differ, and why? Speed: does it touch the startup or browsing path, which budget applies (`blinzel.md` §12), how is it measured (§7.4)? UI: which menu entry, key (`App::key` in `blinzel-ui/src/app.rs`), dialog or setting, strings for every `i18n/*.toml`? Propose e.g. "logic in `blinzel-core`, the dialog in `blinzel-ui`, shells untouched". Front matter: `platforms: {all | Windows | macOS | Linux, …}`.
+- **Code map** — the crates in §5 and the files in §14. In `blinzel-ui`: `App` (`app.rs`), commands (`Cmd`), keys (`App::key`), menu (`menu.rs`).
+- **Spec questions** — Platforms: Windows, macOS, Linux or all — where may they differ, and why? Speed: does it touch the startup or browsing path, which target applies (`blinzel.md` §12), how is it measured (§7.4)? UI: which menu entry, key (`App::key` in `blinzel-ui/src/app.rs`), dialog or setting, strings for every `i18n/*.toml`? Propose e.g. "logic in `blinzel-core`, the dialog in `blinzel-ui`, shells untouched". Front matter: `platforms: {all | Windows | macOS | Linux, …}`.
 - **AC subject** — "The viewer …".
 - **Performance AC example** — "200 thumbnails from the cache are on screen in under 30 ms (`blinzel --bench`, `thumb_grid_200`, median)".
 - **Tests** — §7: inline `#[cfg(test)]` unit tests, `tests/` integration tests for cross-module flows, golden tests against the CPU reference renderer for rendering, a benchmark for a performance AC; `blinzel-ui`'s `App` runs headless on Linux (`testkit::Harness`). Red run: `cargo test -p <crate> <test_name>`. Manual only for what cannot be automated (purely visual design, a system dialog, Gatekeeper, SmartScreen), recorded as `manual: {who} checked {what}, {date}` (§7.5).
 - **CI-only checks** — the Windows job (Direct3D / WARP golden test, benchmarks) and the macOS job (Metal golden test, app bundle), the Windows ARM64 cross build, plus the Linux job's two Xvfb steps (§10). An AC proven only there carries `CI: windows` / `CI: macos` after its form. Code that only Windows or macOS builds (`crates/blinzel-app/src/` outside `linux/`, `src/macos/`) is not compiled by the local gates; `cargo xwin check --target x86_64-pc-windows-msvc` checks the Windows part where it is installed.
-- **Build check** — `cargo check` for the crates the spec touches (§3.4).
+- **Build check** — `cargo check` for the crates the spec touches.
 - **Conventions** — §5 (no platform types in `blinzel-core` and `blinzel-ui`, behavior in the shared crates rather than one shell, every user-visible string in every `i18n/*.toml`), §6 (doc comments on public items of the library crates), §9 forbidden patterns, §11 definition of done.
-- **Stopping points** — §3.3 and §12: a new dependency in a `Cargo.toml` (it must pass the benchmark gate, §4), `unsafe` outside a shell, FFI binding or SIMD kernel, a test that would have to be disabled, a decision missing from `blinzel.md` §2, an AC that turns out wrong.
-- **Sizing** — §3.2: one session builds about one M task (~400 changed lines).
+- **Stopping points** — §12, and an AC that turns out wrong.
+- **Sizing** — §3: one spec is one pull request of about 400 changed lines; anything bigger is split into several specs.
 - **Commits** — §2.4: one concept per commit, scopes `core`, `jpeg`, `ui`, `app`, `macos`, `linux`, `windows`, `release`, `site`, `spec`, …; a block touching `blinzel-core`, `blinzel-ui` and a shell is a series of commits, one per scope. Example: `feat(core): crop to an aspect ratio in the batch engine (AC-02, AC-03)`.
 - **Branches** — changes reach `main` only through PRs (§8); feature branch `feat/<spec-name>`.
 
@@ -352,22 +284,13 @@ Project knowledge goes into the repository, not into an agent's private memory, 
 
 ## 14. Where things live
 
+What the folder names do not say:
+
 ```text
-docs/specs/blinzel.md         The design spec: goal, decisions (§2), benchmark gate (§3), architecture, platforms, measurements
-docs/specs/<name>.md          Feature specs with acceptance criteria (/spec)
-docs/specs/README.md          Index: order, done, backlog, open items outside the code
 docs/SECRETS.md               The secrets of the workflows
 docs/site/                    The page on amigo-labs.dev/blinzel: project.yml (accent colour, icon), benchmarks/ (generated by `blinzel-race site`), screenshots/
 docs/race/                    Reports of `blinzel-race run`
-AGENTS.md                     This file (CLAUDE.md only imports it)
-.agents/                      Agent skills (.agents/skills, mirrored to .claude/skills), skills.json + sync.mjs, gates.json
-.claude/                      Claude Code: skills mirror (never edit it), hooks, settings
-
-crates/blinzel-core/          Platform-independent core (decoders, batch, thumbnails, update logic)
-crates/blinzel-jpeg/          Own parallel JPEG decoder
-crates/blinzel-ui/            Platform-independent interface (App, menu, dialogs, grid, snip); `src/theme.rs` is generated by amigo-labs/website (never edit by hand)
-crates/blinzel-i18n/          Translations from i18n/*.toml
-crates/blinzel-app/           The binary: Windows shell (src/), src/linux/, src/macos/
+crates/blinzel-ui/src/theme.rs  Generated by amigo-labs/website, never edited by hand
 crates/blinzel-bench/         Corpus and benchmark gate
 crates/blinzel-race/          Comparison with other viewers
 crates/blinzel-release/       Release tooling (keys, signatures, notices, macOS bundle and DMG)
@@ -376,34 +299,19 @@ third_party/cmake-rs/         Vendored patch of the `cmake` crate ([patch.crates
 THIRD-PARTY-NOTICES*.txt      Generated license notices, one per platform (`blinzel-release -- notices`)
 .github/workflows/            ci.yml, release-please.yml, release.yml (called by release-please), site-data.yml (website schema, icons and theme.rs against project.yml)
 packaging/                    winget manifests, macOS signing certificate script
-assets/brand/                 App icon: the pixel monogram, generated from docs/site/project.yml (never edit by hand)
+assets/brand/                 App icon: the pixel monogram, generated from docs/site/project.yml, never edited by hand
 ```
 
 ---
 
 ## Gotchas
 
-Pitfalls that code and git history don't show. Short entries; `/spec-build` adds to this list when a loop surprised it.
+Pitfalls that code and git history don't show. Those of one crate are next to it: `crates/blinzel-ui/AGENTS.md` (tests with the App harness), `crates/blinzel-app/AGENTS.md` (Xvfb tests, checking the Windows and macOS shells from Linux), `crates/blinzel-core/AGENTS.md`.
 
-- **No early `return` in an objc2 `define_class!` method that returns `bool`.** The macro turns the declared `bool` into objc2's `Bool`, and a `return false;` inside the body does not convert (E0308, only the macOS CI job sees it). Write the body as an expression (`if … { false } else { …; true }`).
 - **Windows developer machine: the rustup host is `windows-gnu`.** Build the app with `cargo +1.99.1-x86_64-pc-windows-msvc …`. NASM (`%LOCALAPPDATA%\bin\NASM`) and the CMake that comes with Visual Studio (`Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin`) must be in the `PATH`.
 - **Laptop measurements vary by up to 30 %** between consecutive runs (throttling). Measure the candidates alternately and run libjpeg-turbo alongside as a control (§4).
 - **Git Bash rewrites arguments that look like paths** (`/CN=…` becomes a Windows path). Scripts that pass such arguments set `MSYS_NO_PATHCONV=1`.
 - **Shell scripts under `packaging/` are run, not sourced.** Their `set -e` and `exit` would close the terminal; `create-signing-cert.sh` refuses to be sourced.
-- **A re-requested thumbnail comes from the disk cache, not the file.** In App tests, counting file reads (`Harness::thumb_reads`) shows only the first request of a thumbnail; whether an evicted one was asked for again shows in the atlas (`Browse::has_thumb`).
-- **`App` commands write the settings file, and the UI language is a process global.** In `blinzel-ui` tests, `settings_store` only writes to the thread's `TEST_CONFIG_DIR` (the harness's temp folder), never `~/.config`; App-level tests use `testkit::Harness`, which holds a lock so tests that switch the language cannot race. A unit test outside a Harness that compares translated text (`tr`, `trf`, a drawn label) takes `testkit::fallback_language()` for its whole run; without it, it fails now and then while a Harness test has another language set. The harness auto-applies only `Uncloak` (each render returns it until the shell clears `cloaked`); other window feedback goes through `Harness::shell`.
-- **`blinzel-core`'s batch tests need its `batch` feature.** `cargo test -p blinzel-core --lib batch::run` alone runs 0 tests and says ok; add `--features batch` (the workspace run gets it through `blinzel-ui`).
-- **Two `Harness`es alive in one test deadlock.** Each holds the process-wide harness lock, and shadowing (`let mut h = …` again) does not drop the first: `drop(h)` before making the next one. The symptom is a test that hangs at 0 % CPU, not a failure.
-- **`Harness::pump` lets the App cancel a job before it is done.** The App cancels a loader job once the stage it was for arrives, so whatever the job would wrongly do after that (decode again, ask the system decoder) is usually cut short and an assertion that it did not happen passes anyway. Tests that assert what a job did *not* do use `Harness::settle` / `open_settled`, which hold every result back until the loader is idle.
-- **Only JPEG decodes smaller for the screen.** A PNG's Screen stage is already full resolution, so zooming never asks for a Full stage; an App test that needs a sharper second result of the same image uses a JPEG larger than the harness's 1920 × 1080 screen box.
-- **The harness's window fits its small test images.** App tests that read the batch dialog's drawn rows call `Harness::resize` first; in the tiny window every name is elided to `…name`.
-- **Display-bound Linux tests run only on Xvfb.** A test that needs an X server returns early without `BLINZEL_X11_TEST` (so `cargo test --workspace` stays headless) and sets `DISPLAY` itself; the Linux CI job's xvfb-run step lists it by module filter and runs with `--test-threads=1`. Locally: `xvfb-run -a sh -c 'BLINZEL_X11_TEST=$DISPLAY cargo test -p blinzel-app --lib --test startup -- linux::color linux::clipboard startup_order window_class --test-threads=1'`. The Windows target does not `cargo check` here as is (C dependencies such as `libwebp-sys` need MSVC); a type-check and clippy of `blinzel-app` work with `--no-default-features --tests --target x86_64-pc-windows-msvc`, `AR_x86_64_pc_windows_msvc=llvm-lib` and `CC_x86_64_pc_windows_msvc` set to a stand-in `clang-cl` script that runs `clang --driver-mode=cl --target=x86_64-pc-windows-msvc "$@"` and, where that fails for lack of MSVC headers, compiles an empty C file to the `-Fo` output instead.
-- **`blinzel-race` needs `turbojpeg-sys` for the cross-target type-check.** Its vendored CMake build fails with the stand-in compilers; for `cargo clippy -p blinzel-race --all-targets --target …` set `<TARGET>_TURBOJPEG_SOURCE=explicit` and `<TARGET>_TURBOJPEG_LIB_DIR` to any existing folder (e.g. `AARCH64_APPLE_DARWIN_…`, `X86_64_PC_WINDOWS_MSVC_…`): a check does not link, and the bindings are pregenerated.
-- **Animated JPEG XL fixtures: Ubuntu's `cjxl` (libjxl 0.7) drops the loop count** and writes 1000/1 ticks per second for APNG input (100/1 for GIF). A fixture that needs either is rewritten in its animation header afterwards; the header is not entropy coded, but the bits after it shift, so rebuild up to the end of the image header and pad to the byte where the first frame starts (`docs/specs/animations.md`, Decisions).
 - **`profile.test.package."*"` does not cover workspace members.** `blinzel-core` and `blinzel-bench` run unoptimized in `cargo test` (only `blinzel-jpeg` has its own override), so a test that runs `blinzel-bench run` on a small folder still spends about 75 s on the 12 MP own-kernel cases. Keep benchmark tests on small input and test the output logic as pure functions.
 - **The Windows runner checks out text files with CRLF.** A test that compares a committed generated file byte for byte with what the generator writes (LF) passes on Linux and fails only in the Windows job. Pin such files to LF in `.gitattributes` (`docs/site/benchmarks/*.yml`, `THIRD-PARTY-NOTICES.txt`) or normalize `\r\n` before comparing (`notices --check`).
-- **A full gate run needs disk.** From an empty `target/` the full gates leave about 1.9 GB with `CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0` and `CARGO_INCREMENTAL=0` in the environment, and several times that with debug info; the cross-target check of the Windows shell (above) adds its own `target/x86_64-pc-windows-msvc`. A build that dies with "No space left on device" is not a code failure: on a small or shared disk set those variables for the run.
-
----
-
-*Amend in place via PR. A significant change to the workflow gets a decision in `docs/specs/blinzel.md` §2.*
+- **A full gate run needs disk.** From an empty `target/` the full gates leave about 1.9 GB with `CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0` and `CARGO_INCREMENTAL=0` in the environment, and several times that with debug info; the cross-target check of the Windows shell (`crates/blinzel-app/AGENTS.md`) adds its own `target/x86_64-pc-windows-msvc`. A build that dies with "No space left on device" is not a code failure: on a small or shared disk set those variables for the run.
