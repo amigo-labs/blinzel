@@ -71,7 +71,13 @@ pub fn inspect(path: &Path, source: &dyn Source) -> Result<SourceInfo, String> {
             source.probe(&data).map_err(|e| e.to_string())?
         }
     };
-    let exif = meta::read_exif(&data, probe.format);
+    let mut exif = meta::read_exif(&data, probe.format);
+    // Only JPEG has to keep its EXIF in front; PNG and the HEIF family may
+    // have it behind the pixels.
+    if exif.is_none() && data.len() == HEAD && probe.format != Format::Jpeg && !probe.is_raw() {
+        data = std::fs::read(path).map_err(|e| e.to_string())?;
+        exif = meta::read_exif(&data, probe.format);
+    }
     let date = date_of(exif.as_deref(), path, source);
     let alpha_matters = codec_for(Output::Same, probe.format, true)
         != codec_for(Output::Same, probe.format, false)
@@ -310,5 +316,44 @@ mod tests {
             targets(&absolute, &[(&a, &i), (&b, &i)]),
             [Ok(dir.join("all/a.jpg")), Ok(dir.join("all/b.jpg"))]
         );
+    }
+
+    /// PNG allows the EXIF behind the pixels: the capture time of a file
+    /// larger than the header read counts there too.
+    #[test]
+    fn metadata_behind_the_pixels_of_a_large_file_is_read() {
+        use crate::batch::run::Native;
+        let dir = std::env::temp_dir().join(format!("blinzel-tail-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        // Noise, which PNG cannot shrink.
+        let mut x = 0x9E37_79B9u32;
+        let px: Vec<u8> = (0..400 * 300 * 4)
+            .map(|i| {
+                x ^= x << 13;
+                x ^= x >> 17;
+                x ^= x << 5;
+                if i % 4 == 3 { 255 } else { x as u8 }
+            })
+            .collect();
+        let exif = crate::batch::meta::tests::sample();
+        let quality = crate::batch::Quality::default();
+        let mut png =
+            crate::batch::encode::encode(&px, 400, 300, Codec::Png, &quality, Some(&exif), None)
+                .unwrap();
+        // Move the chunk in front of IEND, the last 12 bytes.
+        let at = png.windows(4).position(|w| w == b"eXIf").unwrap() - 4;
+        let chunk: Vec<u8> = png.drain(at..at + 12 + exif.len()).collect();
+        let end = png.len() - 12;
+        png.splice(end..end, chunk);
+        assert!(png.len() > HEAD, "{}", png.len());
+        let file = dir.join("a.png");
+        std::fs::write(&file, &png).unwrap();
+        let info = inspect(&file, &Native).unwrap();
+        assert_eq!(
+            info.date.map(|d| d.format("YYYY-MM-DD")).as_deref(),
+            Some("2024-05-17")
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }
