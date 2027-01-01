@@ -1051,12 +1051,15 @@ impl Harness {
                     w => self.deliver(w),
                 }
             }
+            // Before the results are taken: a job that ends after that
+            // has one the next round must fetch.
+            let idle = self.app.loader.pending() == 0;
             let a = self.app.on_loaded();
             self.actions.extend(a);
             if self.app.host.log.borrow().invalidations != self.rendered_at {
                 self.render();
             }
-            if listed && self.app.loader.pending() == 0 {
+            if listed && idle {
                 break;
             }
             assert!(t.elapsed() < PUMP_LIMIT, "the loader did not get idle");
