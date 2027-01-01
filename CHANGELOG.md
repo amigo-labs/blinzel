@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.9.3](https://github.com/amigo-labs/blinzel/compare/v1.9.2...v1.9.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* batch engine and file saving on full disks, long names and decoder panics ([8d83b25](https://github.com/amigo-labs/blinzel/commit/8d83b258e4311a1617ca57e8cbfb67aa882b8e86))
+* **core:** copy marked images with very long names ([ff071e4](https://github.com/amigo-labs/blinzel/commit/ff071e41bf603a9c0a452768d4f79023fb9c6762))
+* **core:** finish a batch after a decoder panic, and with long names ([39c62db](https://github.com/amigo-labs/blinzel/commit/39c62db6e3770f7c2de3c655da95a9ab0a20b38f))
+* **core:** keep the thumbnail index aligned after a torn record ([6830bd8](https://github.com/amigo-labs/blinzel/commit/6830bd8c386d6f46c920aed8fd219e33a59ce67f))
+* **core:** use the capture time behind a PNG's pixels for batch names ([b75c546](https://github.com/amigo-labs/blinzel/commit/b75c546f6e02f505542844c2ad0af0f0c9529ada))
+* **ui:** leave no partial file when saving a cutout fails ([79c57a8](https://github.com/amigo-labs/blinzel/commit/79c57a814b433b06449825ac72761c3689cf1248))
+* **ui:** replace settings.toml as a whole ([62cd153](https://github.com/amigo-labs/blinzel/commit/62cd153ca91b0b1db27eb87c0878b591c4c38f84))
+
 ## [1.9.2](https://github.com/amigo-labs/blinzel/compare/v1.9.1...v1.9.2) (2026-12-25)
 
 
