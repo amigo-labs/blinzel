@@ -3197,11 +3197,12 @@ pub fn save_cutout(services: &impl Services, job: &SaveJob, target: &Path) -> St
         let decode = |d: &[u8], req| services.decode(d, req, 1);
         let saved = export(&data, &job.cut, SaveFormat::from_path(target), &decode)?;
         let tmp = target.with_extension("blinzel-tmp");
-        std::fs::write(&tmp, &saved.bytes).map_err(|e| e.to_string())?;
-        std::fs::rename(&tmp, target).map_err(|e| {
-            let _ = std::fs::remove_file(&tmp);
-            e.to_string()
-        })?;
+        std::fs::write(&tmp, &saved.bytes)
+            .and_then(|()| std::fs::rename(&tmp, target))
+            .map_err(|e| {
+                let _ = std::fs::remove_file(&tmp);
+                e.to_string()
+            })?;
         Ok(saved.lossless)
     })();
     match result {
