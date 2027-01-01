@@ -154,7 +154,10 @@ fn copy_one(
         .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "no file name"))?
         .to_string_lossy()
         .into_owned();
-    let tmp = target.join(format!(".{name}.blinzel-part-{}", std::process::id()));
+    // Not named after the copy: that name can be as long as names may get.
+    static COPIES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = COPIES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let tmp = target.join(format!(".{}-{n}.blinzel-part", std::process::id()));
     let mut file = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -431,5 +434,18 @@ mod tests {
             &Default::default(),
         );
         assert!(r.done.is_empty() && r.failed.len() == 1);
+    }
+
+    /// The temporary file must not need a longer name than the copy.
+    #[test]
+    fn long_names_are_copied() {
+        let d = tmp("long");
+        let out = d.join("out");
+        std::fs::create_dir_all(&out).unwrap();
+        let name = format!("{}.jpg", "ä".repeat(120)); // 244 bytes
+        std::fs::write(d.join(&name), b"A").unwrap();
+        let r = copy_files(&[d.join(&name)], &out, |_| {}, &Default::default());
+        assert!(r.failed.is_empty(), "{:?}", r.failed);
+        assert_eq!(r.done, [out.join(&name)]);
     }
 }

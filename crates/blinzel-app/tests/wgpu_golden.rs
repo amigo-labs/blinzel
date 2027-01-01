@@ -9,7 +9,7 @@
 
 #![cfg(all(unix, not(target_os = "macos"), feature = "turbojpeg"))]
 
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use blinzel_app::linux::gpu::{Gpu, WgpuCanvas, WgpuDevice, instance};
 use blinzel_core::cpuref::{self, Frame, max_diff, psnr};
@@ -107,8 +107,13 @@ fn dump(name: &str, size: (u32, u32), got: &[u8], want: &[u8]) {
 
 /// The GPU, or `None` (with a note) where there is none and none is
 /// required.
+///
+/// One for all tests, as in the app. With an instance and a device per test
+/// the parallel start-up crashed now and then inside lavapipe (SIGSEGV on
+/// CI before any test finished).
 fn setup() -> Option<Arc<Gpu>> {
-    match Gpu::new(&instance(), None, None) {
+    static GPU: OnceLock<Option<Arc<Gpu>>> = OnceLock::new();
+    GPU.get_or_init(|| match Gpu::new(&instance(), None, None) {
         Ok(g) => {
             eprintln!("adapter: {} ({:?})", g.info.name, g.info.backend);
             Some(Arc::new(g))
@@ -118,7 +123,8 @@ fn setup() -> Option<Arc<Gpu>> {
             None
         }
         Err(e) => panic!("no GPU adapter: {e}"),
-    }
+    })
+    .clone()
 }
 
 fn jpeg(w: u32, h: u32, sub: u16, gray: bool) -> Image {

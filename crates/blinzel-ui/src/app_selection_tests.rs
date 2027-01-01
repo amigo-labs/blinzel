@@ -384,6 +384,19 @@ fn save(h: &Harness, job: &SaveJob, target: &Path) -> String {
     save_cutout(&*h.app.services, job, target)
 }
 
+/// A full disk: the notice says so and no partial file stays behind.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_failed_save_leaves_no_temporary_file() {
+    let mut h = Harness::new();
+    write_jpeg(&h, "photo.jpg", 64, 48);
+    let job = save_job_for(&mut h, "photo.jpg");
+    std::os::unix::fs::symlink("/dev/full", h.images.join("out.blinzel-tmp")).unwrap();
+    let t = save(&h, &job, &h.images.join("out.jpg"));
+    assert!(t.contains("No space left"), "{t}");
+    assert_eq!(folder(&h), ["photo.jpg"]);
+}
+
 #[test]
 fn saving_tells_how_it_went_and_names_the_file() {
     let mut h = Harness::new();

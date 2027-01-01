@@ -85,19 +85,25 @@ struct Budget {
     limit: u64,
 }
 
+/// A share of the [`Budget`], given back when dropped: also when the
+/// decoder panics, or the files after it would wait forever.
+struct Held<'a>(&'a Budget, u64);
+
+impl Drop for Held<'_> {
+    fn drop(&mut self) {
+        *self.0.used.lock().unwrap_or_else(|e| e.into_inner()) -= self.1;
+        self.0.freed.notify_all();
+    }
+}
+
 impl Budget {
-    fn take(&self, n: u64) -> u64 {
+    fn take(&self, n: u64) -> Held<'_> {
         let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
         while *used > 0 && *used + n > self.limit {
             used = self.freed.wait(used).unwrap_or_else(|e| e.into_inner());
         }
         *used += n;
-        n
-    }
-
-    fn give(&self, n: u64) {
-        *self.used.lock().unwrap_or_else(|e| e.into_inner()) -= n;
-        self.freed.notify_all();
+        Held(self, n)
     }
 }
 
@@ -216,7 +222,7 @@ fn one(
             &mut |y, out| rows.row(cy + y as u32, cx, out),
         ))
     })();
-    budget.give(held);
+    drop(held);
     let resized = pixels?;
 
     let (mut px, w, h) = orient_bgra(&resized, g.out.0, g.out.1, probe.orientation);
@@ -264,11 +270,12 @@ fn write_new(
     planned: Option<&Path>,
     claims: &Claims,
 ) -> Result<PathBuf, String> {
-    // One temporary file per write: files of a batch may share a name.
+    // One temporary file per write: files of a batch may share a name. It
+    // does not carry that name, which can be as long as names may get.
     static WRITES: AtomicUsize = AtomicUsize::new(0);
     let n = WRITES.fetch_add(1, Ordering::Relaxed);
-    let tmp = dir.join(format!(".{base}.{}-{n}.blinzel-tmp", std::process::id()));
-    std::fs::write(&tmp, bytes).map_err(|e| format!("{}: {e}", tmp.display()))?;
+    let tmp = dir.join(format!(".{}-{n}.blinzel-tmp", std::process::id()));
+    write_tmp(&tmp, bytes)?;
     let mut planned = planned.map(Path::to_path_buf);
     let result = loop {
         let target = planned
@@ -288,6 +295,14 @@ fn write_new(
     };
     let _ = std::fs::remove_file(&tmp);
     result
+}
+
+fn write_tmp(tmp: &Path, bytes: &[u8]) -> Result<(), String> {
+    std::fs::write(tmp, bytes).map_err(|e| {
+        // A full disk leaves the part that fitted.
+        let _ = std::fs::remove_file(tmp);
+        format!("{}: {e}", tmp.display())
+    })
 }
 
 // The tests write JPEGs, which needs libjpeg-turbo.
@@ -903,5 +918,80 @@ mod tests {
             memory_budget: one / 2,
         };
         assert_eq!(most_at_once(3, &tiny, 4), 1, "too large: alone");
+    }
+
+    /// A panic while the pixels are processed gives the file's share of the
+    /// memory budget back: the next file, waiting for it, still runs.
+    #[test]
+    fn a_panicking_file_does_not_hold_the_memory_budget() {
+        let dir = tmp("budget-panic");
+        let files: Vec<Item> = (0..2)
+            .map(|i| {
+                let f = dir.join(format!("{i}.png"));
+                std::fs::write(&f, source_png()).unwrap();
+                f.into()
+            })
+            .collect();
+        let (tx, rx) = std::sync::mpsc::channel();
+        // On a thread of its own: a budget that is never freed would hang.
+        std::thread::spawn(move || {
+            let source = Watched::new(|| panic!("a platform decoder panics"));
+            let sum = run(
+                &Job::default(),
+                &files,
+                &source,
+                &Options {
+                    threads: 1,
+                    memory_budget: 1,
+                },
+                &|_| {},
+                &AtomicBool::new(false),
+            );
+            let _ = tx.send(sum);
+        });
+        let sum = rx
+            .recv_timeout(std::time::Duration::from_secs(60))
+            .expect("the batch ends");
+        assert_eq!((sum.done, sum.failed, sum.skipped), (0, 2, 0));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// The temporary file must not need a longer name than the output: a
+    /// name close to the file system's 255 bytes still gets its copy.
+    #[test]
+    fn long_file_names_get_their_copy() {
+        let dir = tmp("long");
+        let stem = "ä".repeat(120); // 240 bytes
+        let src = dir.join(format!("{stem}.png"));
+        std::fs::write(&src, source_png()).unwrap();
+        let out = Mutex::new(Vec::new());
+        run(
+            &Job::default(),
+            &[src.into()],
+            &Native,
+            &Options::default(),
+            &|p| out.lock().unwrap().push(p),
+            &AtomicBool::new(false),
+        );
+        let out = out.into_inner().unwrap();
+        assert!(
+            matches!(&out[..], [Progress::Done { output, .. }]
+                if *output == dir.join(format!("resized/{stem}.png"))),
+            "{out:?}"
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A write that fails (here: a full disk) leaves no partial file.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_failed_write_leaves_no_temporary_file() {
+        let dir = tmp("full");
+        let tmp_file = dir.join("out.blinzel-tmp");
+        std::os::unix::fs::symlink("/dev/full", &tmp_file).unwrap();
+        let e = write_tmp(&tmp_file, &[0; 4096]);
+        assert!(e.is_err());
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }
