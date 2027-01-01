@@ -248,7 +248,10 @@ impl ThumbCache {
                 orientation: thumb.orientation.to_exif() as u8,
                 format,
             };
-            idx.seek(SeekFrom::End(0))?;
+            // Over a record cut off by a crash or a full disk, or every
+            // later one would be read shifted.
+            let end = idx.metadata()?.len();
+            idx.seek(SeekFrom::Start(end - end % RECORD as u64))?;
             idx.write_all(&r.to_bytes())?;
             self.index.lock().unwrap().insert(key.path_hash, r);
             Ok(())
@@ -499,5 +502,28 @@ mod tests {
         b[30] ^= 1;
         assert_eq!(Record::from_bytes(&b), None);
         assert_eq!(Record::from_bytes(&b[..10]), None);
+    }
+
+    /// A record cut off by a crash or a full disk costs that entry only:
+    /// later ones are written at their place and found after the next open.
+    #[test]
+    fn entries_after_a_torn_record_are_found() {
+        let dir = temp_dir("torn");
+        let key = |i: u32| Key::new(Path::new(&format!("{i}.png")), 1, 1);
+        let c = ThumbCache::open(&dir, 1 << 30).unwrap();
+        c.put(&key(1), &thumb(32, 16, false)).unwrap();
+        let mut idx = OpenOptions::new()
+            .append(true)
+            .open(dir.join("thumbs.idx"))
+            .unwrap();
+        idx.write_all(&[7; 30]).unwrap();
+        drop(idx);
+        c.put(&key(2), &thumb(32, 16, false)).unwrap();
+        c.put(&key(3), &thumb(32, 16, false)).unwrap();
+        let c = ThumbCache::open(&dir, 1 << 30).unwrap();
+        for i in 1..=3 {
+            assert!(c.get(&key(i)).is_some(), "{i}");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
